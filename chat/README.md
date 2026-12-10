@@ -90,6 +90,14 @@ Diff Checker compares Original and Modified text by line and highlights inline c
 
 Run `npm test` and `npm run build` from `chat-app/`; source modules own conversion and diff validation, while `timestamp-page.jsx` and `diff-page.jsx` own presentation. The checked-in `chat/assets/*` bundles must be regenerated with the build before the new tools appear on the static site.
 
+## Tools: SHA-256 Hash
+
+Open Tools → SHA-256 Hash, search for SHA-256, sha256 or shasum, or visit `/#tools/sha256` (`/chat/#tools/sha256` also works). Paste into the compact input to immediately see the first 16 lowercase hex characters, then press Copy hash. Desktop entry focuses the input; mobile waits for a tap before opening the keyboard. The complete 64-character digest and its Copy button are under Full SHA-256, collapsed by default. The example `5673353983859248` produces `93b0680a289d46fa`, matching `printf '%s' '5673353983859248' | shasum -a 256 | cut -c1-16`.
+
+The tool hashes UTF-8 text exactly as entered, preserving spaces, line breaks, leading zeros and Unicode. It does not append a newline; blank input shows an empty state with Copy disabled. There is no Generate step or automatic clipboard access. Web Crypto requires HTTPS or localhost. Inputs above 100,000 characters show an error without truncation. Everything stays in memory in this tab; drafts survive switching between Tools, and reset on reload or leaving Tools. Denied clipboard access selects the output for manual copying.
+
+Source owners: `chat-app/src/sha256.js` (hashing and input bound), `sha256-page.jsx` (UI and async lifecycle) and `sha256-page.css` (scoped appearance). Run `npm test` and `npm run build` in `chat-app/` to verify and regenerate static output.
+
 ## Games library
 
 Games is a direct sidebar item in the chat portfolio and follows the Projects catalog row layout. En Bac opens at `/games/ace7/` as a separate viewport-filling web game. Its static artifact is refreshed automatically by the private En Bac source repository workflow.

@@ -23,6 +23,14 @@ trigger: model_decision
 - The Prompt Forge page fills its existing catalog viewport with min-height:0 flex/grid tracks. Variables and code editors scroll internally, including long lists and long text; ordinary desktop/mobile screens must not create a long outer page. On very short screens, allow a compact bounded fallback frame to scroll so controls remain usable.
 - Test tab state/data retention, stable color after moves, animated versus reduced-motion moves, literal segment/text parity, mirror wrapping/scroll alignment, and many-variable overflow at 320/375/768/1024/1440 widths in both palettes.
 
+## SHA-256 Hash
+
+- Register `#tools/sha256` in tools-data.js and keep its text draft in ToolsPage. Use Web Crypto SHA-256 over exact UTF-8 input; preserve leading zeros, whitespace and Unicode without trimming, numeric conversion, normalization or an appended newline.
+- Keep the default view compact and in one column: labelled text input, prominent 16-character result and one primary Copy action. Calculate as the user types; never require Generate or automatically read/write the clipboard. Focus the input on desktop entry (after an open search dialog closes), without automatically opening the mobile keyboard.
+- Keep full lowercase hex in a collapsed native details disclosure with a separate copy action. Retain selectable read-only outputs on clipboard failure. Blank input shows an empty state and disables copy; hashing the empty string remains supported by the pure hash helper. Reject inputs above 100,000 characters without truncating the editor.
+- Keep hashing local and in memory. Ignore obsolete async digests after edits or unmount, and disable copying until the displayed result matches the current input. Reuse ToolsPage's clipboard feedback invalidation on edits/navigation.
+- Verify known vectors and the supplied example, Unicode, whitespace/newlines, size limits, denied clipboard selection, rapid edits, sibling draft retention, sidebar/search/history and both entry pages. Check desktop focus, mobile keyboard behavior, keyboard disclosure, and that the input/result/Copy fit the initial mobile viewport in both palettes at 320px; rebuild the checked-in static assets.
+
 ## Code to Image
 
 - Register `#tools/code-image` through tools-data.js; keep its draft in ToolsPage so sibling tool navigation retains code and style. Load highlighting grammars and the UI lazily; presets can be shared with ToolsPage.

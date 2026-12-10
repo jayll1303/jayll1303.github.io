@@ -4,6 +4,7 @@ import './tools-page.css';
 import { defaultTool, toolFor } from './tools-data';
 import TimestampPage from './timestamp-page.jsx';
 import DiffPage from './diff-page.jsx';
+import Sha256Page from './sha256-page.jsx';
 import PromptForge from './prompt-forge.jsx';
 import { codeExample, defaultImageOptions } from './code-image-presets';
 
@@ -36,7 +37,7 @@ function reformatJson(draft, indent) {
 }
 
 export default function ToolsPage({ tool = defaultTool }) {
-  const [drafts, setDrafts] = useState(() => ({ json: emptyDraft(), string: emptyDraft(), timestamp: '', diff: { left: '', right: '' }, 'code-image': { code: codeExample, options: { ...defaultImageOptions } } }));
+  const [drafts, setDrafts] = useState(() => ({ json: emptyDraft(), string: emptyDraft(), timestamp: '', diff: { left: '', right: '' }, sha256: '', 'code-image': { code: codeExample, options: { ...defaultImageOptions } } }));
   const [indent, setIndent] = useState(2);
   const [mode, setMode] = useState('json');
   const [feedback, setFeedback] = useState('');
@@ -112,6 +113,7 @@ export default function ToolsPage({ tool = defaultTool }) {
   }
   if (tool === 'timestamp') return <TimestampPage value={drafts.timestamp} onChange={updateDraft} unit={timestampUnit} onUnitChange={value => { invalidateFeedback(); setTimestampUnit(value); }} onCopy={copyText} copyStatus={feedback} onNow={() => { setTimestampUnit('milliseconds'); updateDraft(String(Date.now())); }} onClear={() => updateDraft('')}/>;
   if (tool === 'diff') return <DiffPage draft={drafts.diff} onChange={(side, value) => { invalidateFeedback(); setDrafts(previous => ({ ...previous, diff: { ...previous.diff, [side]: value } })); }} onCopy={copyText} copyStatus={feedback} onClear={() => updateDraft({ left: '', right: '' })}/>;
+  if (tool === 'sha256') return <Sha256Page value={drafts.sha256} onChange={updateDraft} onCopy={copyText} copyStatus={feedback}/>;
   if (tool === 'prompt-forge') return <PromptForge/>;
   if (tool === 'code-image') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Code to Image…</div>}><CodeImagePage draft={drafts['code-image']} onChange={updateDraft}/></React.Suspense>;
   return <section className='tools-page' aria-labelledby='tools-title'>

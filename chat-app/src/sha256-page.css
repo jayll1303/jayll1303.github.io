@@ -1,0 +1,37 @@
+.tools-page.sha256-page { max-width: 760px; padding-top: 56px; }
+.sha256-page .utility-heading { margin-bottom: 28px; }
+.sha256-page .utility-heading h1 { margin: 0 0 10px; font-size: 30px; }
+.sha256-page .utility-heading p { line-height: 1.6; }
+.sha256-field-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.sha256-field-heading label { font-size: 13px; font-weight: 500; }
+.sha256-page button { min-height: 44px; min-width: 44px; border: 0; border-radius: 8px; padding: 8px 12px; background: transparent; color: var(--appearance-secondary); font: inherit; font-size: 13px; cursor: pointer; touch-action: manipulation; transition: background-color 150ms, color 150ms; }
+.sha256-page button:active:not(:disabled) { background: var(--appearance-selected); }
+.sha256-page button:disabled { cursor: default; }
+.sha256-page .sha256-clear:disabled { visibility: hidden; }
+.sha256-page :is(button, textarea, input, summary):focus-visible { outline: 2px solid var(--appearance-accent); outline-offset: 3px; }
+.sha256-page textarea { display: block; width: 100%; min-width: 0; border: 1px solid var(--appearance-line); border-radius: 10px; padding: 14px 16px; background: var(--appearance-page); color: var(--appearance-ink); font: 16px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.sha256-page #hash-input { min-height: 96px; margin-top: 4px; resize: vertical; }
+.sha256-page #hash-input[aria-invalid=true] { border-color: currentColor; }
+.sha256-page :is(textarea, input)::placeholder { color: var(--appearance-muted); opacity: 1; }
+.sha256-hint { display: block; margin: 8px 0 0; color: var(--appearance-muted); font-size: 12px; line-height: 20px; }
+.sha256-error { margin: 8px 0 0; font-size: 13px; line-height: 20px; }
+.sha256-result { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--appearance-line); border-radius: 12px; background: var(--appearance-sidebar); }
+.sha256-page .sha256-copy { min-width: 104px; background: var(--appearance-ink); color: var(--appearance-page); font-weight: 600; }
+.sha256-page .sha256-copy:is(:hover, :active):not(:disabled) { background: var(--appearance-secondary); }
+.sha256-page #hash-short { display: block; width: 100%; min-width: 0; height: 52px; margin-top: 8px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--appearance-ink); font: 26px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.sha256-page #hash-short:placeholder-shown { font-size: 17px; }
+.sha256-status { min-height: 32px; padding-top: 8px; }
+.sha256-details { border-bottom: 1px solid var(--appearance-line); }
+.sha256-details summary { width: fit-content; min-height: 44px; padding: 12px 0; color: var(--appearance-muted); font-size: 13px; line-height: 20px; cursor: pointer; border-radius: 4px; }
+.sha256-details summary:hover { color: var(--appearance-ink); }
+.sha256-full { padding: 4px 0 16px; }
+.sha256-page #hash-full { margin-top: 4px; resize: vertical; overflow-wrap: anywhere; font-size: 14px; }
+.sha256-privacy { margin: 16px 0 0; color: var(--appearance-muted); font-size: 12px; line-height: 20px; }
+@media (max-width: 760px) {
+  .tools-page.sha256-page { padding-top: 24px; }
+  .sha256-page .utility-heading h1 { font-size: 28px; }
+  .sha256-result { padding: 16px; }
+  .sha256-page #hash-short { font-size: 22px; }
+  .sha256-page #hash-short:placeholder-shown { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sha256-page button { transition: none; } }
