@@ -1,0 +1,143 @@
+.markdown-preview-page { max-width: 1440px; padding-top: 28px; }
+.markdown-preview-heading { margin-bottom: 22px; }
+.markdown-preview-heading h1 { margin: 0 0 8px; font-size: 30px; }
+.markdown-preview-heading p { line-height: 1.6; }
+.markdown-preview-page button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid var(--appearance-line); border-radius: 8px; padding: 8px 12px; background: var(--appearance-page); color: var(--appearance-ink); font-size: 12px; cursor: pointer; touch-action: manipulation; }
+.markdown-preview-page button:disabled { opacity: .5; cursor: default; }
+.markdown-preview-page button:hover:not(:disabled) { background: var(--appearance-hover); }
+.markdown-preview-page button:active:not(:disabled) { opacity: .8; }
+.markdown-preview-page .markdown-primary-action { background: var(--appearance-ink); border-color: var(--appearance-ink); color: var(--appearance-page); font-weight: 600; }
+.markdown-preview-page .markdown-primary-action { min-width: 118px; }
+.markdown-preview-page .markdown-primary-action:hover:not(:disabled) { background: var(--appearance-secondary); }
+.markdown-preview-page :is(select,input:not([type=checkbox]),textarea) { min-width: 0; border: 1px solid var(--appearance-line); border-radius: 8px; background: var(--appearance-page); color: var(--appearance-ink); font: inherit; }
+.markdown-preview-page :is(button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--appearance-accent); outline-offset: 3px; }
+.markdown-preview-layout { display: grid; grid-template-columns: minmax(240px,.62fr) minmax(0,1.38fr); gap: 16px; align-items: start; }
+.markdown-editor-panel,.markdown-output-panel { min-width: 0; border: 1px solid var(--appearance-line); border-radius: 12px; overflow: hidden; background: var(--appearance-sidebar); }
+.markdown-panel-heading,.markdown-output-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--appearance-line); }
+.markdown-panel-heading h2,.markdown-output-heading h2 { margin: 0; font-size: 13px; font-weight: 600; }
+.markdown-source-actions,.markdown-export-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.markdown-source-actions button { border-color: transparent; background: transparent; color: var(--appearance-secondary); }
+.markdown-preview-page .markdown-editor-panel textarea { display: block; width: 100%; height: clamp(300px,48dvh,520px); min-height: 160px; resize: vertical; border: 0; border-radius: 0; padding: 16px; background: var(--appearance-page); font: 13px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size: 2; }
+.markdown-editor-panel textarea:focus-visible { outline-offset: -3px; }
+.markdown-editor-panel textarea::placeholder { color: var(--appearance-muted); opacity: .8; }
+.markdown-editor-footer,.markdown-output-footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 10px 12px; margin: 0; border-top: 1px solid var(--appearance-line); color: var(--appearance-muted); font-size: 12px; line-height: 1.6; }
+.markdown-export-actions button { white-space: nowrap; }
+.markdown-feedback { font-size: 12px; line-height: 1.6; }
+.markdown-feedback:has(p:not(.sr-only)) { padding: 10px 12px; border-bottom: 1px solid var(--appearance-line); }
+.markdown-feedback p { margin: 0; color: var(--appearance-secondary); }
+.markdown-preview-page .markdown-feedback .tool-error,.markdown-preview-page .markdown-source-error { color: #ffacac; }
+[data-color-mode=light] .markdown-preview-page .markdown-feedback .tool-error,[data-color-mode=light] .markdown-preview-page .markdown-source-error { color: #a12222; }
+.markdown-preview-page .markdown-copy-recovery { margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.markdown-source-error { margin: 0; padding: 10px 12px; font-size: 12px; line-height: 1.6; border-top: 1px solid var(--appearance-line); }
+.markdown-preview-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--appearance-line); }
+.markdown-preview-page .markdown-preview-toolbar button { border-color: transparent; background: transparent; color: var(--appearance-secondary); }
+.markdown-preview-page .markdown-preview-toolbar button:hover,.markdown-preview-page .markdown-preview-toolbar button[aria-expanded=true] { background: var(--appearance-page); border-color: var(--appearance-line); }
+.markdown-background-dot { width: 18px; height: 18px; flex-shrink: 0; border: 1px solid var(--appearance-line); border-radius: 50%; }
+.markdown-type-icon { font: 18px/1 Georgia,serif; }
+.markdown-preview-page .is-transparent { background: repeating-conic-gradient(var(--appearance-page) 0 25%,var(--appearance-line) 0 50%) 0/12px 12px; }
+.markdown-shadow input { width: 18px; height: 18px; accent-color: var(--appearance-accent); margin: 0; }
+.markdown-preview-stage { min-height: 220px; max-height: 65dvh; overflow: auto; padding: 28px; background: repeating-conic-gradient(color-mix(in srgb,var(--appearance-muted) 12%,transparent) 0 25%,transparent 0 50%) 0/16px 16px; }
+.markdown-preview-stage:focus-visible { outline: 2px solid var(--appearance-accent); outline-offset: -3px; }
+.markdown-preview-frame { position: relative; margin: 0 auto; }
+.markdown-preview-frame > .markdown-export-surface { position: absolute; top: 0; left: 0; transform-origin: top left; }
+.markdown-preview-frame > .markdown-export-surface,.markdown-preview-frame .markdown-export-card { cursor: pointer; }
+.markdown-preview-frame .markdown-export-card > * { cursor: auto; }
+.markdown-output-footer { min-height: 48px; padding: 4px 10px; }
+.markdown-output-footer > span { flex: 1; }
+.markdown-preview-page .markdown-dimensions { margin-left: auto; border-color: transparent; background: transparent; color: var(--appearance-muted); padding-inline: 6px; font-variant-numeric: tabular-nums; }
+.markdown-empty-preview { min-height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--appearance-muted); text-align: center; }
+.markdown-empty-preview > span { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--appearance-line); border-radius: 16px; font: 22px ui-monospace,monospace; }
+.markdown-empty-preview p { margin: 8px 0 0; font-size: 14px; color: var(--appearance-secondary); }
+.markdown-empty-preview small { font-size: 12px; line-height: 1.6; }
+.markdown-download-options { position: fixed; inset: auto; width: min(248px,calc(100vw - 24px)); margin: 0; padding: 6px; overflow: auto; border: 1px solid var(--appearance-line); border-radius: 12px; background: var(--appearance-sidebar); color: var(--appearance-ink); box-shadow: 0 12px 32px #0003; }
+.markdown-download-options:popover-open { display: grid; gap: 4px; }
+.markdown-preview-page .markdown-download-options button { justify-content: flex-start; gap: 12px; width: 100%; padding: 10px 12px; border-color: transparent; background: transparent; text-align: left; }
+.markdown-download-options button > svg { flex-shrink: 0; }
+.markdown-download-options :is(strong,small) { display: block; }
+.markdown-download-options strong { font-size: 13px; font-weight: 600; }
+.markdown-download-options small { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--appearance-muted); }
+.markdown-image-inspector { position: fixed; inset: auto; box-sizing: border-box; width: min(328px,calc(100vw - 24px)); margin: 0; padding: 16px; overflow: auto; border: 1px solid var(--appearance-line); border-radius: 12px; background: var(--appearance-sidebar); color: var(--appearance-ink); box-shadow: 0 12px 40px #0004; }
+.markdown-image-inspector:popover-open { display: grid; gap: 16px; }
+.markdown-image-inspector .code-image-popover-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.markdown-image-inspector .code-image-popover-heading h3 { margin: 0; font-size: 13px; font-weight: 600; }
+.markdown-image-inspector .code-image-popover-heading button { width: 44px; height: 44px; padding: 0; border-color: transparent; background: transparent; }
+.markdown-image-inspector label { display: grid; gap: 8px; color: var(--appearance-secondary); font-size: 12px; }
+.markdown-image-inspector select { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; }
+.markdown-image-inspector label.markdown-shadow { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.markdown-image-inspector fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.markdown-image-inspector legend { padding: 0; margin-bottom: 8px; color: var(--appearance-secondary); font-size: 12px; }
+.markdown-backgrounds > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.markdown-preview-page .markdown-background-swatch { width: 100%; min-width: 0; height: 44px; padding: 0; background: var(--swatch); border-color: transparent; }
+.markdown-preview-page .markdown-background-swatch.is-transparent { background: repeating-conic-gradient(var(--appearance-page) 0 25%,var(--appearance-line) 0 50%) 0/12px 12px; border-color: var(--appearance-line); }
+.markdown-background-swatch[aria-pressed=true],.markdown-themes button[aria-pressed=true] { outline: 2px solid var(--appearance-ink); outline-offset: 2px; }
+.markdown-background-swatch span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 16px; }
+.markdown-background-swatch[aria-pressed=true] span { background: #161b26; }
+.markdown-themes > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.markdown-themes button { justify-content: flex-start; }
+.markdown-themes button > span { font: 18px Georgia,serif; }
+.markdown-preview-page .markdown-reset { justify-self: start; background: transparent; color: var(--appearance-muted); }
+
+/* These styles also apply to the detached export clone, independent of viewport. */
+.markdown-export-surface { box-sizing: border-box; min-height: 100px; color: var(--md-ink); font-family: Arial,Helvetica,sans-serif; line-height: 1.6; color-scheme: light; text-align: left; letter-spacing: normal; }
+.markdown-export-card { box-sizing: border-box; width: 100%; min-height: 80px; padding: 28px; border-radius: 12px; background: var(--md-paper); color: var(--md-ink); box-shadow: var(--md-shadow); overflow-wrap: anywhere; }
+.markdown-export-card > :first-child { margin-top: 0; }
+.markdown-export-card > :last-child { margin-bottom: 0; }
+.markdown-export-card :is(h1,h2,h3,h4,h5,h6) { line-height: 1.3; letter-spacing: -.025em; margin: 1.2em 0 .6em; font-weight: 700; color: var(--md-ink); }
+.markdown-export-card h1 { font-size: 2em; }
+.markdown-export-card h2 { font-size: 1.5em; }
+.markdown-export-card h3 { font-size: 1.25em; }
+.markdown-export-card :is(h4,h5,h6) { font-size: 1em; }
+.markdown-export-card p { margin: .8em 0; }
+.markdown-export-card a { color: var(--md-accent); text-decoration: underline; text-underline-offset: 2px; }
+.markdown-export-card blockquote { margin: 1em 0; padding: 1px 16px; border-left: 3px solid var(--md-accent); color: var(--md-muted); }
+.markdown-export-card :is(ul,ol) { padding-left: 1.6em; margin: .8em 0; }
+.markdown-export-card li { margin: .25em 0; }
+.markdown-export-card hr { border: 0; border-top: 1px solid var(--md-line); margin: 1.4em 0; }
+.markdown-export-card code { padding: .16em .35em; border-radius: 4px; background: var(--md-soft); font: .88em ui-monospace,SFMono-Regular,Consolas,monospace; }
+.markdown-export-card pre { padding: 14px 16px; border-radius: 8px; background: var(--md-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.markdown-export-card pre code { padding: 0; background: transparent; font-size: .88em; line-height: 1.6; }
+.markdown-export-card table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1.2em 0; font-size: .94em; line-height: 1.6; }
+.markdown-export-card :is(th,td) { padding: 10px 12px; border: 1px solid var(--md-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.markdown-export-card :is(th,td)[align=center] { text-align: center; }
+.markdown-export-card :is(th,td)[align=right] { text-align: right; }
+.markdown-export-card th { background: var(--md-soft); font-weight: 700; }
+.markdown-export-card mark { background: #ffe792; color: #24292f; }
+.markdown-export-card kbd { padding: .1em .3em; border: 1px solid var(--md-line); border-radius: 4px; background: var(--md-soft); font-size: .88em; }
+.markdown-export-card tr:nth-child(even) td { background: var(--md-soft); }
+.markdown-export-card input[type=checkbox] { width: 15px; height: 15px; margin: 0 .4em 0 0; vertical-align: -2px; accent-color: var(--md-accent); }
+
+@media(max-width:1100px) {
+  .markdown-preview-layout { grid-template-columns: minmax(0,1fr); }
+  .markdown-preview-page .markdown-editor-panel textarea { height: 160px; }
+}
+@media(max-width:760px) {
+  .markdown-preview-page { padding-top: 14px; }
+  .markdown-preview-heading { margin-bottom: 16px; }
+  .markdown-preview-heading h1 { font-size: 26px; margin-bottom: 6px; }
+  .markdown-preview-heading p { font-size: 13px; }
+  .markdown-preview-layout { gap: 12px; }
+  .markdown-preview-page .markdown-editor-panel textarea { font-size: 16px; line-height: 1.6; height: 112px; min-height: 96px; padding: 10px 12px; }
+  .markdown-editor-footer { padding-block: 6px; font-size: 11px; }
+  .markdown-panel-heading,.markdown-output-heading { padding: 6px 10px; }
+  .markdown-output-heading h2 { flex: 1; }
+  .markdown-export-actions { gap: 8px; }
+  .markdown-export-actions button { padding-inline: 10px; gap: 6px; font-size: 12px; }
+  .markdown-preview-page .markdown-primary-action { min-width: 116px; }
+  .markdown-download-trigger > svg:first-child { display: none; }
+  .markdown-preview-toolbar { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; padding: 4px; }
+  .markdown-preview-page .markdown-preview-toolbar button { padding-inline: 2px; gap: 4px; font-size: 11px; }
+  .markdown-background-dot { width: 14px; height: 14px; }
+  .markdown-image-inspector select { font-size: 16px; }
+  .markdown-output-footer > span { display: none; }
+  .markdown-preview-stage { min-height: 160px; padding: 16px; }
+  .markdown-empty-preview { min-height: 128px; }
+  .markdown-preview-page .tool-privacy { margin-top: 14px; padding-top: 12px; }
+}
+@media(max-width:380px) {
+  .markdown-output-heading h2 { flex-basis: 100%; padding: 6px 0 0; }
+  .markdown-export-actions { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .markdown-primary-action { transition: background-color 160ms ease,opacity 160ms ease; }
+  .markdown-chevron { transition: transform 160ms ease; }
+}

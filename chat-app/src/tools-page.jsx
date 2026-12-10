@@ -7,8 +7,10 @@ import DiffPage from './diff-page.jsx';
 import Sha256Page from './sha256-page.jsx';
 import PromptForge from './prompt-forge.jsx';
 import { codeExample, defaultImageOptions } from './code-image-presets';
+import { defaultMarkdownOptions } from './markdown-preview-presets';
 
 const CodeImagePage = React.lazy(() => import('./code-image-page.jsx'));
+const MarkdownPreviewPage = React.lazy(() => import('./markdown-preview-page.jsx'));
 
 const emptyDraft = () => ({ left: '', right: '', side: 'left', error: '' });
 function derive(draft, tool, setting) {
@@ -37,7 +39,7 @@ function reformatJson(draft, indent) {
 }
 
 export default function ToolsPage({ tool = defaultTool }) {
-  const [drafts, setDrafts] = useState(() => ({ json: emptyDraft(), string: emptyDraft(), timestamp: '', diff: { left: '', right: '' }, sha256: '', 'code-image': { code: codeExample, options: { ...defaultImageOptions } } }));
+  const [drafts, setDrafts] = useState(() => ({ json: emptyDraft(), string: emptyDraft(), timestamp: '', diff: { left: '', right: '' }, sha256: '', 'code-image': { code: codeExample, options: { ...defaultImageOptions } }, 'markdown-preview': { markdown: '', options: { ...defaultMarkdownOptions } } }));
   const [indent, setIndent] = useState(2);
   const [mode, setMode] = useState('json');
   const [feedback, setFeedback] = useState('');
@@ -116,6 +118,7 @@ export default function ToolsPage({ tool = defaultTool }) {
   if (tool === 'sha256') return <Sha256Page value={drafts.sha256} onChange={updateDraft} onCopy={copyText} copyStatus={feedback}/>;
   if (tool === 'prompt-forge') return <PromptForge/>;
   if (tool === 'code-image') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Code to Image…</div>}><CodeImagePage draft={drafts['code-image']} onChange={updateDraft}/></React.Suspense>;
+  if (tool === 'markdown-preview') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Markdown Preview…</div>}><MarkdownPreviewPage draft={drafts['markdown-preview']} onChange={updateDraft}/></React.Suspense>;
   return <section className='tools-page' aria-labelledby='tools-title'>
     <header className='utility-heading'><span className='utility-eyebrow'>TOOLS</span><h1 id='tools-title'>{toolFor(tool).title}</h1><p>{toolFor(tool).description}</p></header>
     <div className='tool-toolbar'><div className='tool-setting'><label htmlFor='tool-setting'>{tool === 'json' ? 'Format' : 'Encoding'}</label><select id='tool-setting' value={setting} onChange={event => changeSetting(tool === 'json' ? Number(event.target.value) : event.target.value)}>{tool === 'json' ? <><option value={2}>2 spaces</option><option value={4}>4 spaces</option><option value={0}>Minify</option></> : <><option value='json'>JSON string</option><option value='html'>HTML entities</option><option value='url'>URL component</option></>}</select></div><div className='tool-actions'>{isEmpty && <button type='button' onClick={example}>Try an example</button>}<button type='button' onClick={clear} disabled={isEmpty}>Clear</button></div></div>
