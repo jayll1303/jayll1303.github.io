@@ -1,6 +1,8 @@
-# Apply product Spotlight
+---
+status: completed
+---
 
-Status: complete.
+# Apply product Spotlight
 
 Outcome: apply approved concept A from the featured-products preview to the real Projects directory. TiengNoi leads; Pondie Tab, Win+V Panel Tweaks and Coin & Stock Monitor support below.
 Constraints: preserve existing project records, routes, filtering, skills tab, shell, dark/light and reduced motion. Use actual bundled icons and explicitly label the voice visual as an illustration. Keep unrelated working changes untouched.

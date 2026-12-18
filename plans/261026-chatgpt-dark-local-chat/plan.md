@@ -1,6 +1,8 @@
-# Dark chat portfolio and browser model
+---
+status: completed
+---
 
-Status: complete.
+# Dark chat portfolio and browser model
 
 Outcome: adapt `/chat/` to the supplied dark ChatGPT screenshot and let visitors ask portfolio questions with a small model running in their browser.
 

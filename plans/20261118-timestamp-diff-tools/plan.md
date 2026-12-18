@@ -1,7 +1,11 @@
+---
+status: completed
+---
+
 ﻿# Timestamp Converter and Diff Checker
 
 Issue: #5
-Status: PR open; source-only per user decision
+Merged PR: https://github.com/jayll1303/jayll1303.github.io/pull/10
 
 ## Confirmed contract
 Outcome: Add Timestamp Converter and Diff Checker with automatic results and minimal interaction.
@@ -18,5 +22,5 @@ Done means: Timestamp accepts seconds/milliseconds and ISO dates, outputs UTC/lo
 ## Decisions
 Use existing tool registry and preserve drafts in ToolsPage, no new dependencies. Plain text line diff with bounded inline highlighting; large input reports a limit instead of freezing. Numeric unit override handles ambiguous timestamps. ISO values without offsets are interpreted as UTC. Accepted ISO offsets are bounded to +/-14:00.
 
-## Source-only limitation
-Per user decision, the generated checked-in `chat/assets/*` bundles are excluded from this PR because Windows newline conversion introduced whitespace noise in the minified converter bundle. The source passes `npm run build`; the deployed/static `chat/` page will not expose the new tools until a later build regenerates and publishes those assets.
+## Source-only PR
+PR #10 excluded generated bundles by request because Windows newline conversion affected minified output. The checked-in `chat/assets/tools-page.js` now includes both tools.

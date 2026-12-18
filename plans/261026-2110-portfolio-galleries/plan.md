@@ -1,6 +1,8 @@
-# Portfolio galleries and project icons
+---
+status: completed
+---
 
-Status: complete.
+# Portfolio galleries and project icons
 
 Outcome: give Images its own gallery of Jay's existing pictures and prompts; make Library a visual home for achievement images Jay will add later; remove the duplicate Projects group beneath navigation; show distinctive icons for side projects, using public assets where available and original icons otherwise.
 

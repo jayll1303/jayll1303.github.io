@@ -1,6 +1,10 @@
+---
+status: completed
+---
+
 ﻿# Tools and Games
 
-Status: complete; PR https://github.com/jayll1303/jayll1303.github.io/pull/3
+Merged PR: https://github.com/jayll1303/jayll1303.github.io/pull/3
 Issue: https://github.com/jayll1303/jayll1303.github.io/issues/1
 
 ## Confirmed outcome

@@ -1,6 +1,8 @@
-# AI studio motion
+---
+status: completed
+---
 
-Status: complete.
+# AI studio motion
 
 Outcome: enhance the existing ChatGPT portfolio with an orchestrated welcome, word reveal, view transitions, responsive cards, timeline, gallery and composer/menu feedback.
 

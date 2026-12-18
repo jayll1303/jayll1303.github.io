@@ -1,3 +1,7 @@
+---
+status: completed
+---
+
 # Project-backed Skills
 
 Outcome: rebuild `/#skills` as a list of demonstrated capabilities, each with implementation details and project references. Work on `codex/rebuild-project-backed-skills`.

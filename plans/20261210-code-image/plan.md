@@ -1,6 +1,6 @@
 ---
 title: Code to Image
-status: in-progress
+status: completed
 ---
 
 # Current status
@@ -39,7 +39,7 @@ Dials: variance 3, motion 1, density 6.
 - Render checker: zero errors at 375/768/1440. Eight existing shell warnings remain: the CSS-drawn menu spans appear empty to the checker, the intentionally clipped unfocused skip link, and 4.22:1 contrast on the existing empty Recents label. No Code to Image warnings remain. Existing shell styling is outside this feature's scope.
 - Inspected screenshots in both palettes and the downloaded 1440×964 PNG. No uncaught errors in the in-app production browser.
 - Independent scoped review fixed grapheme-safe title/filename truncation and scale-proportional shadows. Scoped simplifier found no useful structural changes.
-- Final evidence: temporary `code-image-qa-final/` screenshots and PNG, plus `code-image-render-verified/render-report.json` under the session's approved temporary directory. No commit, push or deployment.
+- Final evidence: temporary `code-image-qa-final/` screenshots and PNG, plus `code-image-render-verified/render-report.json` under the session's approved temporary directory.
 
 # Design review
 
@@ -54,7 +54,7 @@ The three weakest initial details were the cramped two-column controls at 768px,
 | Typography | 2 | Existing sans controls and monospace code, clear heading scale. |
 | Color discipline | 2 | Gradients confined to the output image and background choices. |
 | Depth and shape | 2 | Hairline control panels; the configurable shadow belongs to the image. |
-| States and feedback | 2 | Visible focus, disabled empty state, export progress/success and clipboard error. |
+| States and feedback | 2 | Visible focus, disabled empty state, export activity and success and clipboard error. |
 | Responsiveness | 2 | Reflows from side-by-side to stacked at tablet/mobile; 10 layout cases pass. |
 | Slop tells | 2 | Direct controls and real rendered output; no decorative feature cards or claims. |
 | Content and copy | 2 | Concrete tool labels and source/pixel limits. |
@@ -73,7 +73,7 @@ The user requested direct editing in Preview and dragging the background border.
 - [x] Retain existing clipboard, limits, navigation, themes and draft behavior; rebuild static assets.
 - [x] Update owning rules, user documentation and local journal.
 
-Verification: 55/55 unit tests pass and production build passes. The extended production browser check verifies direct typing and undo, native/canvas text height parity, all eight mouse handles, mobile touch drag, Escape cancellation, keyboard increments, PNG clipboard dimensions after resizing, ten viewport/theme combinations and the earlier export/navigation/limits checks. Screenshots and PNG artifacts are in the approved temporary `code-image-qa-inline-final/` directory. Review performed inline. No commit, push or deployment.
+Verification: 55/55 unit tests pass and production build passes. The extended production browser check verifies direct typing and undo, native/canvas text height parity, all eight mouse handles, mobile touch drag, Escape cancellation, keyboard increments, PNG clipboard dimensions after resizing, ten viewport/theme combinations and the earlier export/navigation/limits checks. Screenshots and PNG artifacts are in the approved temporary `code-image-qa-inline-final/` directory. Review performed inline.
 
 # Follow-up: all editing inside Preview
 
@@ -89,4 +89,4 @@ The user requested title editing on the image, left-click color editing, all con
 - [x] Refresh maintenance rules, README and production output.
 - [x] Finish the extended production integration check and record final evidence.
 
-Final evidence: 57/57 unit tests and the production build pass. The full extended production integration check passes: all controls within Preview; direct title editing/rollback; left-click background/code inspectors; custom gradients; inspector switching/toggling and keyboard focus restoration; all eight resize handles; mouse and mobile touch; native code undo and wrapping; PNG download/clipboard at 1×/2×/3× and resized dimensions; stale export cancellation; transparency; source/export limits; sibling drafts/history/search; both production entry pages. Contextual inspectors fit both palettes at 320/375/1440 with at least 44px controls, plus 812×375 landscape and 375×568 short screens. One-tap mobile title editing is verified. Inspected desktop/mobile and inspector screenshots under the approved temporary `code-image-contextual-final/` directory. Review performed inline; no commit, push or deployment.
+Final evidence: 57/57 unit tests and the production build pass. The full extended production integration check passes: all controls within Preview; direct title editing/rollback; left-click background/code inspectors; custom gradients; inspector switching/toggling and keyboard focus restoration; all eight resize handles; mouse and mobile touch; native code undo and wrapping; PNG download/clipboard at 1×/2×/3× and resized dimensions; stale export cancellation; transparency; source/export limits; sibling drafts/history/search; both production entry pages. Contextual inspectors fit both palettes at 320/375/1440 with at least 44px controls, plus 812×375 landscape and 375×568 short screens. One-tap mobile title editing is verified. Inspected desktop/mobile and inspector screenshots under the approved temporary `code-image-contextual-final/` directory. Review performed inline.

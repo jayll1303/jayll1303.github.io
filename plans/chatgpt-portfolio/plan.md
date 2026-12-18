@@ -1,6 +1,10 @@
+---
+status: completed
+---
+
 # ChatGPT style portfolio
 
-Status: complete for preview review
+Scope: preview review
 
 Outcome: a previewable ChatGPT inspired portfolio with the supplied PDF's current projects and experience, built on a modular frontend suitable for future mini games and Three.js scenes.
 

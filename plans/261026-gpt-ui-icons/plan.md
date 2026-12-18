@@ -1,6 +1,8 @@
-# ChatGPT interface icon port
+---
+status: completed
+---
 
-Status: complete.
+# ChatGPT interface icon port
 
 Outcome: replace placeholder Unicode UI glyphs in `/chat/` with the corresponding SVG icon shapes from the user-supplied ChatGPT HTML and its referenced icon sprite.
 

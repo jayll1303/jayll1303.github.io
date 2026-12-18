@@ -1,6 +1,9 @@
+---
+status: completed
+---
+
 # VoxCPM Spotlight video
 
-Status: complete.
 Outcome: replace Coin & Stock Monitor with VoxCPM-VN in the supporting Spotlight cards and embed the user-supplied YouTube clip.
 Constraints: preserve TiengNoi lead, complete project directory, search/filter behavior, dark/light, mobile, keyboard and reduced motion. Keep player outside clickable project cards, at least 200px high with 16:9 framing and fullscreen. No autoplay or video download; use YouTube privacy-enhanced embed and an ordinary fallback link.
 Non-goals: removing Coin & Stock Monitor from the catalog, changing model metrics, replacing the leading product or adding a video library.

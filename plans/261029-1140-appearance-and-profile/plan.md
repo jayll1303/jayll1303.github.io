@@ -1,6 +1,8 @@
-# Appearance and profile
+---
+status: completed
+---
 
-Status: complete.
+# Appearance and profile
 
 Outcome: offer polished dark/light/system appearance across the React portfolio and replace the sidebar monogram with Jay's public avatar; tighten name/title spacing. Commit each completed slice.
 

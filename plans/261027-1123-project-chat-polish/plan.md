@@ -1,6 +1,8 @@
-# Project links and chat response polish
+---
+status: completed
+---
 
-Status: complete.
+# Project links and chat response polish
 
 Outcome: project answers clearly separate external source links from internal follow-up navigation, use meaningful icons, and show responsive loading and text motion without implying that a completed answer is still waiting on the model.
 

@@ -1,6 +1,8 @@
-# Project catalog inspired by ChatGPT Plugins
+---
+status: completed
+---
 
-Status: complete.
+# Project catalog inspired by ChatGPT Plugins
 
 Outcome: make the Projects section a standalone, browsable catalog based on the user-supplied ChatGPT Plugins screenshot, while preserving the existing project details and chat experience.
 

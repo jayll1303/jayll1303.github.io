@@ -1,6 +1,8 @@
-# Chat portfolio as the homepage
+---
+status: completed
+---
 
-Status: complete.
+# Chat portfolio as the homepage
 
 Outcome: visiting `/` opens the ChatGPT-inspired portfolio directly, with useful header actions, résumé-grounded local answers, a visual experience timeline, and cohesive motion across chat views.
 
