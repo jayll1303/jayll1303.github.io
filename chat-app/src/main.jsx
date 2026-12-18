@@ -16,7 +16,7 @@ import './style.css';
 import './portfolio-motion.css';
 import './appearance.css';
 import './tools-page.css';
-import { tools, defaultTool, toolFor } from './tools-data';
+import { tools, toolFor } from './tools-data';
 
 const ToolsPage = React.lazy(() => import('./tools-page'));
 const GamesPage = React.lazy(() => import('./games-page'));
@@ -34,7 +34,7 @@ const suggestions = [
   {icon:'envelope', title:'Start a conversation', description:'Contact me about something worth building', view:{kind:'contact'}}
 ];
 
-function viewKey(view) { return view.kind === 'project' ? `project/${view.id}` : view.kind === 'tools' ? `tools/${toolFor(view.tool).id}` : view.kind; }
+function viewKey(view) { return view.kind === 'project' ? `project/${view.id}` : view.kind === 'tools' && toolFor(view.tool).id ? `tools/${toolFor(view.tool).id}` : view.kind; }
 function isCatalogView(view) { return view.kind === 'projects' || view.kind === 'skills'; }
 function isFullPageView(view) { return isCatalogView(view) || view.kind === 'images' || view.kind === 'library' || view.kind === 'tools' || view.kind === 'games'; }
 function viewFromHash() {
@@ -133,7 +133,7 @@ function SearchDialog({open,onClose,onOpen,onAsk}) {
   const [query,setQuery] = useState('');
   useEffect(() => {if (!open) {setQuery('');return;}const dialog=ref.current;dialog.showModal();dialog.querySelector('input').focus();return () => {if (dialog.open) dialog.close();};},[open]);
   const entries = [
-    ...Object.entries(topicLabels).filter(([key]) => key !== 'home' && key !== 'tools').map(([key,label]) => ({key, label,detail:'Portfolio section',view:{kind:key}})),
+    ...Object.entries(topicLabels).filter(([key]) => key !== 'home').map(([key,label]) => ({key, label,detail:'Portfolio section',view:{kind:key}})),
     ...tools.map(tool => ({key:`tools/${tool.id}`,label:tool.title,detail:'Tools',searchText:tool.description,view:{kind:'tools',tool:tool.id}})),
     ...projects.map(project => ({key:project.id,label:project.title,detail:`${project.category} · ${project.summary}`,searchText:project.stack.join(' '),view:{kind:'project',id:project.id}}))
   ];
@@ -143,12 +143,15 @@ function SearchDialog({open,onClose,onOpen,onAsk}) {
 
 const mobileSidebarQuery = '(max-width: 760px)';
 
-function SidebarDisclosure({label, icon, expanded, onToggle, children}) {
+function SidebarDisclosure({trigger, label, icon, expanded, onToggle, children}) {
   const id = `${icon}-nav-children`;
   return <li>
-    <button className="nav-action nav-disclosure" onClick={onToggle} aria-expanded={expanded} aria-controls={id}>
-      <Icon name={icon}/><span className="nav-disclosure-label">{label}</span><UiIcon name="chevron-down" size={16} className="nav-disclosure-chevron"/>
-    </button>
+    <div className="tools-nav-header">
+      {trigger}
+      <button className="nav-action nav-disclosure" aria-label={`Toggle ${label} list`} onClick={onToggle} aria-expanded={expanded} aria-controls={id}>
+        <UiIcon name="chevron-down" size={16} className="nav-disclosure-chevron"/>
+      </button>
+    </div>
     <div id={id} className="sidebar-disclosure-panel" inert={!expanded}>
       <div><ul className="tools-nav-children" aria-label={label}>{children}</ul></div>
     </div>
@@ -223,7 +226,10 @@ function App() {
   }
   useEffect(() => {const sync=()=>{const next=viewFromHash();setView(next);setMessages(next.kind==='home'||isFullPageView(next)?[]:[{question:titleFor(next),view:next}]);};window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);return()=>{window.removeEventListener('popstate',sync);window.removeEventListener('hashchange',sync)};},[]);
   useEffect(() => {
-    if(view.kind==='tools')setToolsExpanded(true);
+    if(view.kind==='tools'){
+      setToolsExpanded(true);
+      document.querySelector('.catalog-scroll')?.scrollTo(0,0);
+    }
   },[view.kind,view.tool]);
   useEffect(() => {document.title=`${view.kind==='home'?'Ask JayLL':titleFor(view)||'Ask JayLL'} · Portfolio`;},[view]);
   useEffect(() => {if(view.kind==='home'&&conversationRef.current)conversationRef.current.scrollTop=0;},[view.kind]);
@@ -340,7 +346,7 @@ function App() {
     <aside ref={sidebarRef} className="sidebar" id="sidebar" aria-label="Portfolio navigation" inert={isMobile ? !drawerOpen : collapsed}>
       <div className="sidebar-top"><a className="brand" href="/" onClick={event=>{event.preventDefault();openView({kind:'home'});}}>JayLL</a><button className="icon-button sidebar-search" onClick={event=>openSearch(event.currentTarget)} aria-label="Search portfolio"><Icon name="search"/></button><button ref={desktopCollapse} className="icon-button desktop-collapse" onClick={()=>toggleSidebar(true)} aria-label="Collapse sidebar" aria-controls="sidebar" aria-expanded={!collapsed}><UiIcon name="sidebar" size={16}/></button><button className="icon-button mobile-close" onClick={()=>setMenuOpen(false)} aria-label="Close sidebar"><span className="studio-menu-icon" aria-hidden="true"><i/><i/></span></button></div>
       <nav className="sidebar-nav" aria-label="Quick navigation"><button className="nav-action" onClick={()=>openView({kind:'home'})}><Icon name="new"/><span>New chat</span></button>{navButton('Images',{kind:'images'},'images')}{navButton('Experience',{kind:'experience'},'experience')}{navButton('Library',{kind:'library'},'library')}{navButton('Projects',{kind:'projects'},'projects')}<ul className='tools-nav-group'>
-        <SidebarDisclosure label="Tools" icon="tools" expanded={toolsExpanded} onToggle={()=>setToolsExpanded(expanded=>!expanded)}>
+        <SidebarDisclosure trigger={navButton('Tools',{kind:'tools'},'tools')} label="Tools" icon="tools" expanded={toolsExpanded} onToggle={()=>setToolsExpanded(expanded=>!expanded)}>
           {tools.map(tool=><li key={tool.id}>{navButton(tool.title,{kind:'tools',tool:tool.id},'tools')}</li>)}
         </SidebarDisclosure>
         <li>{navButton('Games',{kind:'games'},'games')}</li>
@@ -350,7 +356,7 @@ function App() {
     </aside>
     <button className="scrim" inert={!drawerOpen} tabIndex={-1} aria-label="Close navigation" onClick={()=>setMenuOpen(false)} />
     <div className="main-shell" inert={drawerOpen}><header className={`topbar ${catalogOpen?'catalog-topbar':''} ${utilityOpen?'gallery-topbar utility-topbar':galleryOpen?'gallery-topbar':''}`}><div className="top-left"><button ref={mobileMenu} className="icon-button mobile-menu" onClick={()=>setMenuOpen(true)} aria-label="Open sidebar" aria-controls="sidebar" aria-expanded={drawerOpen}><span className="studio-menu-icon" aria-hidden="true"><i/><i/></span></button>{collapsed&&<button ref={desktopReopen} className="icon-button reopen" onClick={()=>toggleSidebar(false)} aria-label="Open sidebar" aria-controls="sidebar" aria-expanded={false}><UiIcon name="sidebar-hidden" size={16}/></button>}{catalogOpen?<nav className="catalog-tabs" aria-label="Browse portfolio"><button className={view.kind==='projects'?'active':''} aria-current={view.kind==='projects'?'page':undefined} onClick={()=>openView({kind:'projects'})}>Projects</button><button className={view.kind==='skills'?'active':''} aria-current={view.kind==='skills'?'page':undefined} onClick={()=>openView({kind:'skills'})}>Skills</button></nav>:galleryOpen?(utilityOpen?<span className='utility-topbar-label'>{topicLabels[view.kind]}</span>:null):<button className="model-button" onClick={()=>notify('Local portfolio model loads when you ask a question.')}>JayLL <span className="chevron"><UiIcon name="chevron-down" size={16}/></span></button>}</div><div className="top-right">{catalogOpen?<button className="catalog-contact" onClick={()=>openView({kind:'contact'})}>Contact <UiIcon name="open-link" size={14}/></button>:galleryOpen?null:<><button ref={moreTrigger} className="icon-button more-button" onClick={()=>setMoreOpen(open=>!open)} aria-label="More options" aria-expanded={moreOpen} aria-controls="more-options" title="More options"><UiIcon name="more"/></button>{moreOpen&&<div id="more-options" ref={moreMenu} className="more-menu" aria-label="More options"><button onClick={()=>openView({kind:'about'})}>About Jay</button><button onClick={()=>openView({kind:'experience'})}>Work history</button><button onClick={()=>openView({kind:'projects'})}>Projects</button><button onClick={()=>openView({kind:'contact'})}>Contact</button></div>}<button className="share-button" onClick={share} aria-label="Share this view" title="Share this view"><UiIcon name="share" size={16}/><span>Share</span></button></>}</div></header>
-      <main id="main" className={`main-content ${fullPageOpen?'catalog-main':''}`} tabIndex="-1">{fullPageOpen?<div className="catalog-scroll" key={view.kind}>{catalogOpen?<React.Suspense fallback={<ProjectCatalogSkeleton kind={view.kind} />}><ProjectCatalog key={view.kind} kind={view.kind} onOpen={openView}/></React.Suspense>:utilityOpen?<React.Suspense fallback={<div className='tools-page' role='status'>Loading {topicLabels[view.kind]}...</div>}>{view.kind==='tools'?<ToolsPage tool={toolFor(view.tool).id}/>:<GamesPage/>}</React.Suspense>:view.kind==='images'?<ImagesGallery/>:<AchievementsLibrary/>}</div>:<><div className="conversation" ref={conversationRef} aria-live="polite">{messages.length===0?<section className="welcome"><span className="welcome-glyph" aria-hidden="true">✳</span><h1><span className="studio-heading-part">What would you like</span>{' '}<span className="studio-heading-part">to know about Jay?</span></h1><p className="welcome-sub studio-tagline" data-word-reveal><span className="sr-only">Explore the work, the systems behind it, and the path that brought me here. Start anywhere.</span><span aria-hidden="true">{['Explore the work,', 'the systems behind it,', 'and the path that brought me here.', 'Start anywhere.'].map((line,index)=><React.Fragment key={line}>{index>0 && ' '}{line.split(' ').map((word,i)=><React.Fragment key={i}><span className="studio-word">{word}</span>{' '}</React.Fragment>)}{index===1 && <br/>}</React.Fragment>)}</span></p><div className="suggestions">{suggestions.map(item=><button key={item.title} className="suggestion" onClick={()=>openView(item.view)}><span className="s-icon"><UiIcon name={item.icon}/></span><strong>{item.title}</strong><span>{item.description}</span></button>)}</div><p className="welcome-footnote">Currently at FE Credit · Building voice and retrieval systems</p></section>:<div className="thread">{messages.map((message,index)=><div className="message-pair" key={`${index}-${viewKey(message.view)}`}><div className="message user-message"><div className="user-bubble">{message.question}</div></div><article className="message assistant-message"><div className="assistant-head"><span className="assistant-logo" aria-hidden="true">✳</span><span>JayLL</span></div><AssistantAnswer view={message.view} onOpen={next=>openView(next,{append:true})}/></article></div>)}</div>}</div>
+      <main id="main" className={`main-content ${fullPageOpen?'catalog-main':''}`} tabIndex="-1">{fullPageOpen?<div className="catalog-scroll" key={view.kind}>{catalogOpen?<React.Suspense fallback={<ProjectCatalogSkeleton kind={view.kind} />}><ProjectCatalog key={view.kind} kind={view.kind} onOpen={openView}/></React.Suspense>:utilityOpen?<React.Suspense fallback={<div className='tools-page' role='status'>Loading {topicLabels[view.kind]}...</div>}>{view.kind==='tools'?<ToolsPage onOpen={openView} tool={toolFor(view.tool).id}/>:<GamesPage/>}</React.Suspense>:view.kind==='images'?<ImagesGallery/>:<AchievementsLibrary/>}</div>:<><div className="conversation" ref={conversationRef} aria-live="polite">{messages.length===0?<section className="welcome"><span className="welcome-glyph" aria-hidden="true">✳</span><h1><span className="studio-heading-part">What would you like</span>{' '}<span className="studio-heading-part">to know about Jay?</span></h1><p className="welcome-sub studio-tagline" data-word-reveal><span className="sr-only">Explore the work, the systems behind it, and the path that brought me here. Start anywhere.</span><span aria-hidden="true">{['Explore the work,', 'the systems behind it,', 'and the path that brought me here.', 'Start anywhere.'].map((line,index)=><React.Fragment key={line}>{index>0 && ' '}{line.split(' ').map((word,i)=><React.Fragment key={i}><span className="studio-word">{word}</span>{' '}</React.Fragment>)}{index===1 && <br/>}</React.Fragment>)}</span></p><div className="suggestions">{suggestions.map(item=><button key={item.title} className="suggestion" onClick={()=>openView(item.view)}><span className="s-icon"><UiIcon name={item.icon}/></span><strong>{item.title}</strong><span>{item.description}</span></button>)}</div><p className="welcome-footnote">Currently at FE Credit · Building voice and retrieval systems</p></section>:<div className="thread">{messages.map((message,index)=><div className="message-pair" key={`${index}-${viewKey(message.view)}`}><div className="message user-message"><div className="user-bubble">{message.question}</div></div><article className="message assistant-message"><div className="assistant-head"><span className="assistant-logo" aria-hidden="true">✳</span><span>JayLL</span></div><AssistantAnswer view={message.view} onOpen={next=>openView(next,{append:true})}/></article></div>)}</div>}</div>
         <div className="composer-zone"><form className={`composer ${prompt.trim()?'has-prompt':''}`} onSubmit={submit}><div className="composer-tools"><button type="button" className="attach-button" onClick={()=>openView({kind:'experience'})} aria-label="Explore CV details" title="Explore CV details"><UiIcon name="plus" size={16}/></button></div><label className="sr-only" htmlFor="prompt">Ask about Jay’s portfolio</label><textarea id="prompt" ref={promptRef} rows="1" value={prompt} onChange={event=>setPrompt(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();event.currentTarget.form.requestSubmit();}}} placeholder="Ask JayLL"/><button className="send-button" type="submit" aria-label="Ask portfolio" disabled={!prompt.trim()}><UiIcon name="send" size={20}/></button></form><p className="composer-note">Small local model downloads on first question. Answers point to portfolio records.</p></div></>}
       </main></div></div>
     <SearchDialog open={searchOpen} onClose={()=>setSearchOpen(false)} onOpen={openView} onAsk={askPortfolio}/>

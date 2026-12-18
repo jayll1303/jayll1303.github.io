@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { formatJson, escapeString, unescapeString } from './tool-conversions';
 import './tools-page.css';
-import { defaultTool, toolFor } from './tools-data';
+import { tools, toolFor } from './tools-data';
 import TimestampPage from './timestamp-page.jsx';
 import DiffPage from './diff-page.jsx';
 import Sha256Page from './sha256-page.jsx';
@@ -38,7 +38,7 @@ function reformatJson(draft, indent) {
   }
 }
 
-export default function ToolsPage({ tool = defaultTool }) {
+export default function ToolsPage({ tool, onOpen }) {
   const [drafts, setDrafts] = useState(() => ({ json: emptyDraft(), string: emptyDraft(), timestamp: '', diff: { left: '', right: '' }, sha256: '', 'code-image': { code: codeExample, options: { ...defaultImageOptions } }, 'markdown-preview': { markdown: '', options: { ...defaultMarkdownOptions } } }));
   const [indent, setIndent] = useState(2);
   const [mode, setMode] = useState('json');
@@ -61,7 +61,7 @@ export default function ToolsPage({ tool = defaultTool }) {
   }
   const leftRef = useRef(null);
   const rightRef = useRef(null);
-  const draft = drafts[tool] || drafts[defaultTool];
+  const draft = drafts[tool] || drafts.json;
   const setting = tool === 'json' ? indent : mode;
   const isEmpty = draft.left === '' && draft.right === '';
   const labels = tool === 'json' ? ['Source JSON', 'Formatted JSON'] : ['Plain text', 'Escaped string'];
@@ -113,6 +113,24 @@ export default function ToolsPage({ tool = defaultTool }) {
     edit('left', tool === 'json' ? JSON.stringify({ hello: 'world', items: [1, 2, 3], ready: true }) : 'Hello, world! ' + String.fromCharCode(10) + 'A little text, ready to escape.');
     leftRef.current?.focus();
   }
+  if (!tool) return <section className="tools-page" aria-labelledby="tools-title">
+    <header className="utility-heading">
+      <h1 id="tools-title">Tools</h1>
+      <p>{tools.length ? 'Everything runs in your browser.' : 'No tools available.'}</p>
+    </header>
+    <div className="tool-collection">
+      {tools.map(item => <a key={item.id} href={`#tools/${item.id}`} onClick={event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onOpen({kind: 'tools', tool: item.id});
+      }}>
+        <span className="tool-symbol" aria-hidden="true">{item.symbol}</span>
+        <span aria-hidden="true">↗</span>
+        <h2>{item.title}</h2>
+        <p>{item.summary || item.description}</p>
+      </a>)}
+    </div>
+  </section>;
   if (tool === 'timestamp') return <TimestampPage value={drafts.timestamp} onChange={updateDraft} unit={timestampUnit} onUnitChange={value => { invalidateFeedback(); setTimestampUnit(value); }} onCopy={copyText} copyStatus={feedback} onNow={() => { setTimestampUnit('milliseconds'); updateDraft(String(Date.now())); }} onClear={() => updateDraft('')}/>;
   if (tool === 'diff') return <DiffPage draft={drafts.diff} onChange={(side, value) => { invalidateFeedback(); setDrafts(previous => ({ ...previous, diff: { ...previous.diff, [side]: value } })); }} onCopy={copyText} copyStatus={feedback} onClear={() => updateDraft({ left: '', right: '' })}/>;
   if (tool === 'sha256') return <Sha256Page value={drafts.sha256} onChange={updateDraft} onCopy={copyText} copyStatus={feedback}/>;
