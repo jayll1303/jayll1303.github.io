@@ -9,7 +9,9 @@ export const projects = [
       'Can hide the Emoji, GIF, Kaomoji, Symbols and Most recently used tabs while keeping Clipboard available.'
     ],
     stack: ['Windhawk', 'Windows 11'],
-    link: 'https://windhawk.net/mods/winv-panel-tweaks', linkLabel: 'View Windhawk mod'
+    video: { youtubeId: 'REjhTrmJu_4', title: 'Win+V Panel Tweaks latest release', heading: 'Latest release' },
+    link: 'https://windhawk.net/mods/winv-panel-tweaks', linkLabel: 'View Windhawk mod',
+    links: [{ label: 'View on Unikorn', url: 'https://unikorn.vn/p/winv-panel-tweaks' }]
   },
   {
     id: 'coin-stock-monitor', title: 'Coin & Stock Monitor', category: 'Products', period: '2026',
@@ -61,7 +63,7 @@ export const projects = [
     ],
     outcome: 'The supplied résumé records 600+ Hugging Face downloads and a MiAI feature with 5.1k+ views.',
     stack: ['PyTorch', 'Qwen3-ASR', 'VoxCPM', 'Hugging Face', 'Gradio'],
-    video: { youtubeId: 'VyhSglcw8uo', title: 'VoxCPM thử voice cloning với checkpoint finetune Tiếng Việt', channel: 'Mì AI' },
+    video: { youtubeId: 'VyhSglcw8uo', title: 'VoxCPM thử voice cloning với checkpoint finetune Tiếng Việt', heading: 'Vietnamese voice cloning, in action.', channel: 'Mì AI' },
     links: [
       {label:'Open model card',url:'https://huggingface.co/JayLL13/VoxCPM-1.5-VN'},
       {label:'Try the demo',url:'https://huggingface.co/spaces/JayLL13/VoxCPM-VN-Demo'},
