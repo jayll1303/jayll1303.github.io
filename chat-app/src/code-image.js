@@ -1,3 +1,4 @@
+import { exceedsCanvasBudget } from './canvas-exporter.js';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import typescript from 'highlight.js/lib/languages/typescript';
@@ -12,9 +13,6 @@ import { backgrounds, MAX_CODE_LENGTH, MAX_CODE_LINES, themes } from './code-ima
 
 const grammars = { javascript, typescript, python, xml, css, json, bash, sql, markdown };
 Object.entries(grammars).forEach(([name, grammar]) => hljs.registerLanguage(name, grammar));
-
-const MAX_IMAGE_EDGE = 16384;
-const MAX_IMAGE_PIXELS = 24000000;
 
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'" };
 const decode = value => value.replace(/&(amp|lt|gt|quot|#x27);/g, (_, key) => entities[key]);
@@ -102,7 +100,7 @@ export function wrapCodeLines(lines, maxWidth, measure) {
 }
 
 export function imageSizeIssue(width, height, scale) {
-  if (width * scale > MAX_IMAGE_EDGE || height * scale > MAX_IMAGE_EDGE || width * height * scale * scale > MAX_IMAGE_PIXELS) {
+  if (exceedsCanvasBudget(width, height, scale)) {
     return 'This image is too large. Use a lower export scale, wider canvas or shorter snippet.';
   }
   return '';
@@ -226,6 +224,4 @@ export function renderCodeImage(canvas, code, options, scale = 1, { allowEmpty =
   } };
 }
 
-export function canvasPng(canvas) {
-  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not create the PNG. Try a smaller image.')), 'image/png'));
-}
+export { canvasPng } from './canvas-exporter.js';

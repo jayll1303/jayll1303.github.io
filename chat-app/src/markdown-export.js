@@ -51,9 +51,7 @@ export async function renderMarkdownCanvas(snapshot, scale) {
   } finally { host.remove(); }
 }
 
-export function markdownCanvasPng(canvas) {
-  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not create the image. Try a lower scale.')), 'image/png'));
-}
+export { canvasPng as markdownCanvasPng } from './canvas-exporter.js';
 
 export async function markdownCanvasPdf(canvas, scale) {
   const { jsPDF } = await import('jspdf');

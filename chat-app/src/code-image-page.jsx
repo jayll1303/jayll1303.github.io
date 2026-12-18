@@ -1,25 +1,18 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { backgroundPadding, imageBackground, MAX_BACKGROUND_PADDING, resizeBackground, canvasPng, codeIssue, imageFilename, imageSizeIssue, renderCodeImage } from './code-image';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { backgroundPadding, imageBackground, MAX_BACKGROUND_PADDING, resizeBackground, codeIssue, imageFilename, imageSizeIssue, renderCodeImage } from './code-image';
 import { backgrounds, codeExample, defaultImageOptions, languages, MAX_CODE_LENGTH, themes } from './code-image-presets';
 import CodeImagePopover from './code-image-popover';
 import './code-image-page.css';
+import { ExportIcon, SettingsIcon } from './image-export-icons';
+import { useImageExport } from './use-image-export';
 
 const resizeHandles = [['nw', 'top left'], ['n', 'top'], ['ne', 'top right'], ['e', 'right'], ['se', 'bottom right'], ['s', 'bottom'], ['sw', 'bottom left'], ['w', 'left']];
-
-function ExportIcon({ copy = false }) {
-  return <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.6' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>{copy ? <><rect x='8' y='8' width='12' height='12' rx='2'/><path d='M16 8V4H4v12h4'/></> : <><path d='M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4'/></>}</svg>;
-}
-
-function SettingsIcon() {
-  return <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.6' strokeLinecap='round' aria-hidden='true'><path d='M4 7h7m4 0h5M4 17h3m4 0h9'/><circle cx='13' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg>;
-}
 
 export default function CodeImagePage({ draft, onChange }) {
   const { code, options } = draft;
   const canvasRef = useRef(null);
   const editorRef = useRef(null);
   const titleRef = useRef(null);
-  const request = useRef(0);
   const stageRef = useRef(null);
   const dragRef = useRef(null);
   const titleOriginal = useRef('');
@@ -30,8 +23,11 @@ export default function CodeImagePage({ draft, onChange }) {
   const [editing, setEditing] = useState('');
   const [dimensions, setDimensions] = useState(null);
   const [renderError, setRenderError] = useState('');
-  const [notice, setNotice] = useState({ text: '', error: false });
-  const [busy, setBusy] = useState('');
+  const { exportImage, busy, notice, copied } = useImageExport(draft, () => {
+    const canvas = document.createElement('canvas');
+    renderCodeImage(canvas, code, options, options.scale);
+    return canvas;
+  }, () => imageFilename(options.title));
   const inputIssue = codeIssue(code);
   const exportIssue = dimensions ? imageSizeIssue(dimensions.width, dimensions.height, options.scale) : '';
   const issue = inputIssue || renderError || exportIssue;
@@ -51,7 +47,6 @@ export default function CodeImagePage({ draft, onChange }) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => () => { request.current += 1; }, []);
   useLayoutEffect(() => {
     if (!editing || stageWidth >= 420) return;
     const frame = requestAnimationFrame(() => {
@@ -60,9 +55,6 @@ export default function CodeImagePage({ draft, onChange }) {
     return () => cancelAnimationFrame(frame);
   }, [editing, previewScale, stageWidth]);
   useLayoutEffect(() => {
-    request.current += 1;
-    setNotice({ text: '', error: false });
-    setBusy('');
     if (inputIssue && code.trim()) { setRenderError(''); return; }
     try {
       const result = renderCodeImage(canvasRef.current, code, options, 1, { allowEmpty: true });
@@ -143,39 +135,6 @@ export default function CodeImagePage({ draft, onChange }) {
     const step = event.shiftKey ? 10 : 1;
     onChange(previous => ({ ...previous, options: resizeBackground(previous.options, direction, delta[0] * step, delta[1] * step) }));
   }
-  async function exportImage(action) {
-    if (issue || busy || !dimensions) return;
-    const current = ++request.current;
-    setBusy(action);
-    setNotice({ text: '', error: false });
-    try {
-      if (action === 'copy' && (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined')) throw new Error('Image clipboard is unavailable. Use Download PNG instead.');
-      const canvas = document.createElement('canvas');
-      renderCodeImage(canvas, code, options, options.scale);
-      if (action === 'copy') {
-        // Pass the promise immediately to preserve the user gesture in Safari.
-        const blob = canvasPng(canvas);
-        // A rejected clipboard call can return before encoding finishes.
-        void blob.catch(() => {});
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      } else {
-        const image = await canvasPng(canvas);
-        if (current !== request.current) return;
-        const url = URL.createObjectURL(image);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = imageFilename(options.title);
-        document.body.append(link);
-        link.click();
-        link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-      if (current === request.current) setNotice({ text: action === 'copy' ? 'Image copied to clipboard.' : 'PNG downloaded.', error: false });
-    } catch (error) {
-      if (current === request.current) setNotice({ text: action === 'copy' ? 'Could not copy the image. Use Download PNG instead.' : error.message || 'Could not export this image. Try a lower scale.', error: true });
-    } finally { if (current === request.current) setBusy(''); }
-  }
-
   return <section className='tools-page code-image-page' aria-labelledby='code-image-title'>
     <header className='utility-heading code-image-heading'>
       <div><span className='utility-eyebrow'>TOOLS</span><h1 id='code-image-title'>Code to Image</h1><p className={notice.error || issue && code.trim() ? 'tool-error' : ''} role='status' aria-live='polite' aria-atomic='true'>{issue || notice.text || 'Click the title, code or background to edit.'}</p></div>
@@ -188,8 +147,8 @@ export default function CodeImagePage({ draft, onChange }) {
       }}>
         <div className='code-image-preview-heading'><h2>Preview</h2><div className='code-image-export'>
           <label className='code-image-scale'><span className='sr-only'>Export scale</span><select aria-label='Export scale' value={options.scale} onChange={event => setting('scale', Number(event.target.value))}>{[1, 2, 3].map(value => <option key={value} value={value}>{value}×</option>)}</select></label>
-          <button type='button' aria-label={busy === 'copy' ? 'Copying image' : 'Copy image'} onClick={() => exportImage('copy')} disabled={Boolean(issue || busy)}><ExportIcon copy/><span className='code-image-label-wide'>{busy === 'copy' ? 'Copying…' : 'Copy image'}</span><span className='code-image-label-short' aria-hidden='true'>{busy === 'copy' ? 'Copying…' : 'Copy'}</span></button>
-          <button type='button' className='code-image-primary' aria-label={busy === 'download' ? 'Exporting PNG' : 'Download PNG'} onClick={() => exportImage('download')} disabled={Boolean(issue || busy)}><ExportIcon/><span className='code-image-label-wide'>{busy === 'download' ? 'Exporting…' : 'Download PNG'}</span><span className='code-image-label-short' aria-hidden='true'>{busy === 'download' ? 'Saving…' : 'Download'}</span></button>
+          <button type='button' aria-label={busy === 'copy' ? 'Copying image' : copied ? 'Copied' : 'Copy image'} onClick={() => exportImage('copy')} disabled={Boolean(issue || busy || !dimensions)}><ExportIcon kind={copied ? 'check' : 'copy'}/><span className='code-image-label-wide'>{busy === 'copy' ? 'Copying…' : copied ? 'Copied' : 'Copy image'}</span><span className='code-image-label-short' aria-hidden='true'>{busy === 'copy' ? 'Copying…' : copied ? 'Copied' : 'Copy'}</span></button>
+          <button type='button' className='code-image-primary' aria-label={busy === 'download' ? 'Exporting PNG' : 'Download PNG'} onClick={() => exportImage('download')} disabled={Boolean(issue || busy || !dimensions)}><ExportIcon/><span className='code-image-label-wide'>{busy === 'download' ? 'Exporting…' : 'Download PNG'}</span><span className='code-image-label-short' aria-hidden='true'>{busy === 'download' ? 'Saving…' : 'Download'}</span></button>
         </div></div>
         <div className='code-image-toolbar'>
           <div className='code-image-style-actions'>

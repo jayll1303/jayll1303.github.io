@@ -3,19 +3,12 @@ import DOMPurify from 'dompurify';
 import { backgrounds } from './code-image-presets';
 import { defaultMarkdownOptions, markdownExample, markdownThemes } from './markdown-preview-presets';
 import { markdownFilename, markdownImageIssue, markdownIssue, markdownSurfaceStyle, markdownToHtml, pdfFilename, sanitizeMarkdownHtml } from './markdown-preview';
-import { markdownCanvasPdf, markdownCanvasPng, renderMarkdownCanvas } from './markdown-export';
+import { markdownCanvasPdf, renderMarkdownCanvas } from './markdown-export';
 import CodeImagePopover from './code-image-popover';
 import './markdown-preview-page.css';
 
-function ExportIcon({ kind }) {
-  return <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.7' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
-    {kind === 'check' ? <path d='m5 12 4 4L19 6'/> : kind === 'copy' ? <><rect x='8' y='8' width='12' height='12' rx='2'/><path d='M16 8V4H4v12h4'/></> : kind === 'pdf' ? <><path d='M7 3h7l4 4v14H7z'/><path d='M14 3v5h5M9 13h6M9 17h4'/></> : <><path d='M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4'/></>}
-  </svg>;
-}
-
-function SettingsIcon() {
-  return <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.7' strokeLinecap='round' aria-hidden='true'><path d='M4 7h7m4 0h5M4 17h3m4 0h9'/><circle cx='13' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg>;
-}
+import { ExportIcon, SettingsIcon } from './image-export-icons';
+import { useImageExport } from './use-image-export';
 
 function ChevronIcon() {
   return <svg className='markdown-chevron' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.7' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'><path d='m6 9 6 6 6-6'/></svg>;
@@ -76,17 +69,6 @@ function DownloadOptions({ disabled, busy, onPng, onPdf }) {
   </>;
 }
 
-function fileDownload(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function ExportSurface({ html, options, exportRef, scale, onStyle }) {
   return <article ref={exportRef} className='markdown-export-surface' data-panel='background' style={{ ...markdownSurfaceStyle(options), transform: `scale(${scale})` }} onClick={event => {
     if (event.target === event.currentTarget) onStyle('background', event);
@@ -102,15 +84,16 @@ export default function MarkdownPreviewPage({ draft, onChange }) {
   const exportRef = useRef(null);
   const editorRef = useRef(null);
   const stageRef = useRef(null);
-  const request = useRef(0);
-  const activeExport = useRef(false);
   const pointerPanel = useRef(null);
   const styleTriggers = useRef({});
   const [panel, setPanel] = useState(null);
   const [view, setView] = useState({ width: 860, height: 100, scale: 1 });
-  const [busy, setBusy] = useState('');
-  const [notice, setNotice] = useState({ text: '', error: false });
-  const copied = notice.text === 'Image copied to clipboard.';
+  const { exportImage, busy, notice, copied } = useImageExport(
+    draft,
+    () => renderMarkdownCanvas(exportClone(), options.scale),
+    () => markdownFilename(markdown),
+    { name: () => pdfFilename(markdown), encode: canvas => markdownCanvasPdf(canvas, options.scale) }
+  );
   const parsed = useMemo(() => {
     const error = markdownIssue(markdown);
     if (error) return { html: '', error };
@@ -141,18 +124,6 @@ export default function MarkdownPreviewPage({ draft, onChange }) {
       document.removeEventListener('close', searchClosed, true);
     };
   }, []);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setNotice(previous => previous.text === 'Image copied to clipboard.' ? { text: '', error: false } : previous), 2500);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-  useEffect(() => () => { request.current += 1; }, []);
-  useLayoutEffect(() => {
-    request.current += 1;
-    activeExport.current = false;
-    setBusy('');
-    setNotice({ text: '', error: false });
-  }, [markdown, draft.options]);
   useLayoutEffect(() => {
     const stage = stageRef.current;
     const surface = exportRef.current;
@@ -173,12 +144,10 @@ export default function MarkdownPreviewPage({ draft, onChange }) {
   }, [parsed.html, parsed.error, markdown.trim() !== '', options.width, options.padding, options.fontSize]);
 
   function updateMarkdown(value) {
-    setNotice({ text: '', error: false });
     onChange(previous => ({ ...previous, markdown: value }));
   }
 
   function updateOption(key, value) {
-    setNotice({ text: '', error: false });
     onChange(previous => ({ ...previous, options: { ...defaultMarkdownOptions, ...previous.options, [key]: value } }));
   }
 
@@ -211,53 +180,9 @@ export default function MarkdownPreviewPage({ draft, onChange }) {
     return clone;
   }
 
-  async function exportImage(action) {
-    if (disabled || activeExport.current) return;
-    const current = ++request.current;
-    activeExport.current = true;
-    setBusy(action);
-    setNotice({ text: '', error: false });
-    try {
-      if (action === 'copy' && (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined')) throw new Error('Image clipboard is unavailable. Use Download PNG instead.');
-      const canvasPromise = renderMarkdownCanvas(exportClone(), options.scale);
-      if (action === 'copy') {
-        // ClipboardItem accepts a promise, so the write starts during the button gesture.
-        const blob = canvasPromise.then(markdownCanvasPng);
-        void blob.catch(() => {});
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        if (current === request.current) setNotice({ text: 'Image copied to clipboard.', error: false });
-      } else {
-        const blob = await canvasPromise.then(markdownCanvasPng);
-        if (current !== request.current) return;
-        fileDownload(blob, markdownFilename(markdown));
-        setNotice({ text: 'PNG downloaded.', error: false });
-      }
-    } catch (error) {
-      if (current === request.current) setNotice({ text: action === 'copy' ? 'Could not copy the image. Use Download PNG instead.' : error.message || 'Could not export this image.', error: true });
-    } finally { if (current === request.current) { activeExport.current = false; setBusy(''); } }
-  }
-
-  async function exportPdf() {
-    if (disabled || activeExport.current) return;
-    const current = ++request.current;
-    activeExport.current = true;
-    setBusy('pdf');
-    setNotice({ text: '', error: false });
-    try {
-      const canvas = await renderMarkdownCanvas(exportClone(), options.scale);
-      if (current !== request.current) return;
-      const blob = await markdownCanvasPdf(canvas, options.scale);
-      if (current !== request.current) return;
-      fileDownload(blob, pdfFilename(markdown));
-      setNotice({ text: 'PDF downloaded.', error: false });
-    } catch (error) {
-      if (current === request.current) setNotice({ text: error.message || 'Could not export this PDF.', error: true });
-    } finally { if (current === request.current) { activeExport.current = false; setBusy(''); } }
-  }
-
   return <section className='tools-page markdown-preview-page' aria-labelledby='markdown-preview-title'>
     <header className='utility-heading markdown-preview-heading'>
-      <h1 id='markdown-preview-title'>Markdown Preview</h1><p>Paste Markdown. Copy a polished image.</p>
+      <h1 id='markdown-preview-title'>Markdown Preview</h1><p>Preview Markdown, copy an image or download a PDF.</p>
     </header>
 
     <div className='markdown-preview-layout'>
@@ -273,8 +198,8 @@ export default function MarkdownPreviewPage({ draft, onChange }) {
         pointerPanel.current = event.target.closest('[data-panel]') ? panel?.kind : null;
       }}>
         <div className='markdown-output-heading'><h2 id='markdown-output-title'>Preview</h2><div className='markdown-export-actions'>
-          <button type='button' className='markdown-primary-action' aria-label='Copy image' onClick={() => exportImage('copy')} disabled={disabled}><ExportIcon kind={copied ? 'check' : 'copy'}/><span>{busy === 'copy' ? 'Copying…' : copied ? 'Copied' : 'Copy image'}</span></button>
-          <DownloadOptions disabled={disabled} busy={busy} onPng={() => exportImage('download')} onPdf={exportPdf}/>
+          <button type='button' className='markdown-primary-action' aria-label={busy === 'copy' ? 'Copying image' : copied ? 'Copied' : 'Copy image'} onClick={() => exportImage('copy')} disabled={disabled}><ExportIcon kind={copied ? 'check' : 'copy'}/><span>{busy === 'copy' ? 'Copying…' : copied ? 'Copied' : 'Copy image'}</span></button>
+          <DownloadOptions disabled={disabled} busy={busy} onPng={() => exportImage('download')} onPdf={() => exportImage('pdf')}/>
         </div></div>
         <div className='markdown-preview-toolbar'>
           <button type='button' ref={element => { styleTriggers.current.background = element; }} data-panel='background' onClick={event => openPanel('background', event)} aria-haspopup='dialog' aria-expanded={panel?.kind === 'background'}><span className={'markdown-background-dot' + (!background.colors ? ' is-transparent' : '')} style={{ background: background.css }} aria-hidden='true'/>Background</button>
@@ -283,7 +208,7 @@ export default function MarkdownPreviewPage({ draft, onChange }) {
         </div>
         <div className='markdown-feedback' role='status' aria-live='polite' aria-atomic='true'>
           {(notice.text || issue && !parsed.error) && <p className={notice.error || issue ? 'tool-error' : copied ? 'sr-only' : ''}>{issue || notice.text}</p>}
-          {notice.error && notice.text.includes('copy the image') && <button type='button' className='markdown-copy-recovery' aria-label='Download PNG instead' disabled={disabled} onClick={() => exportImage('download')}>Download PNG</button>}
+          {notice.error && notice.action === 'copy' && <button type='button' className='markdown-copy-recovery' aria-label='Download PNG instead' disabled={disabled} onClick={() => exportImage('download')}>Download PNG</button>}
         </div>
         <div className='markdown-preview-stage' ref={stageRef} tabIndex={0} role='region' aria-label='Rendered Markdown preview'>
           {markdown.trim() && !parsed.error ? <div className='markdown-preview-frame' style={{ width: view.width * view.scale, height: view.height * view.scale }}><ExportSurface html={parsed.html} options={options} exportRef={exportRef} scale={view.scale} onStyle={(kind, event) => openPanel(kind, event, true)}/></div> : <div className='markdown-empty-preview'><span aria-hidden='true'>M↓</span><p>Your image appears here.</p><small>Paste Markdown to get started.</small></div>}

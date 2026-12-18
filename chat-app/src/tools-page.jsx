@@ -110,7 +110,7 @@ export default function ToolsPage({ tool, onOpen }) {
     leftRef.current?.focus();
   }
   function example() {
-    edit('left', tool === 'json' ? JSON.stringify({ hello: 'world', items: [1, 2, 3], ready: true }) : 'Hello, world! ' + String.fromCharCode(10) + 'A little text, ready to escape.');
+    edit('left', tool === 'json' ? JSON.stringify({ hello: 'world', items: [1, 2, 3], ready: true }) : 'Hello, world!\nA little text, ready to escape.');
     leftRef.current?.focus();
   }
   if (!tool) return <section className="tools-page" aria-labelledby="tools-title">
@@ -137,15 +137,15 @@ export default function ToolsPage({ tool, onOpen }) {
   if (tool === 'prompt-forge') return <PromptForge/>;
   if (tool === 'code-image') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Code to Image…</div>}><CodeImagePage draft={drafts['code-image']} onChange={updateDraft}/></React.Suspense>;
   if (tool === 'markdown-preview') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Markdown Preview…</div>}><MarkdownPreviewPage draft={drafts['markdown-preview']} onChange={updateDraft}/></React.Suspense>;
-  return <section className='tools-page' aria-labelledby='tools-title'>
+  return <section className='tools-page converter-page' aria-labelledby='tools-title'>
     <header className='utility-heading'><span className='utility-eyebrow'>TOOLS</span><h1 id='tools-title'>{toolFor(tool).title}</h1><p>{toolFor(tool).description}</p></header>
     <div className='tool-toolbar'><div className='tool-setting'><label htmlFor='tool-setting'>{tool === 'json' ? 'Format' : 'Encoding'}</label><select id='tool-setting' value={setting} onChange={event => changeSetting(tool === 'json' ? Number(event.target.value) : event.target.value)}>{tool === 'json' ? <><option value={2}>2 spaces</option><option value={4}>4 spaces</option><option value={0}>Minify</option></> : <><option value='json'>JSON string</option><option value='html'>HTML entities</option><option value='url'>URL component</option></>}</select></div><div className='tool-actions'>{isEmpty && <button type='button' onClick={example}>Try an example</button>}<button type='button' onClick={clear} disabled={isEmpty}>Clear</button></div></div>
-    <p className='tool-help' id='tool-help'>Edit either side. The other updates as you type.{tool === 'string' && (mode === 'json' ? ' JSON includes the surrounding quotes.' : mode === 'html' ? ' HTML entities require a semicolon and decode once: &amp;lt; becomes &lt;.' : ' Encodes a URL component. A + stays a literal plus when decoding; spaces encode as %20.')}</p>
+    <p className='tool-help' id='tool-help'>Edit either field to update the other.{tool === 'string' && (mode === 'json' ? ' JSON includes the surrounding quotes.' : mode === 'html' ? ' HTML entities require a semicolon and decode once: &amp;lt; becomes &lt;.' : ' Encodes a URL component. A + stays a literal plus when decoding; spaces encode as %20.')}</p>
     <div className='tool-editors'>{['left', 'right'].map((side, index) => {
       const invalid = Boolean(draft.error) && draft.side === side;
-      return <div className={'tool-pane' + (invalid ? ' has-error' : '')} key={side}><div className='tool-pane-heading'><label htmlFor={'tool-' + side}>{labels[index]}</label><button type='button' onClick={() => copy(side)} disabled={draft[side] === ''} aria-label={'Copy ' + labels[index].toLowerCase()}>Copy</button></div><textarea id={'tool-' + side} ref={side === 'left' ? leftRef : rightRef} value={draft[side]} onChange={event => edit(side, event.target.value)} aria-invalid={invalid} aria-describedby={'tool-help' + (invalid ? ' tool-error' : '')} spellCheck={false} autoCapitalize='off' autoCorrect='off' placeholder={tool === 'json' ? index === 0 ? 'Paste JSON here...' : 'Formatted JSON appears here...' : index === 0 ? 'Type or paste plain text...' : 'Paste an escaped string here...'}/><div className='tool-pane-footer'><span>{draft[side].length.toLocaleString()} characters</span><span>Editable</span></div></div>;
+      return <div className={'tool-pane' + (invalid ? ' has-error' : '')} key={side}><div className='tool-pane-heading'><label htmlFor={'tool-' + side}>{labels[index]}</label><button type='button' onClick={() => copy(side)} disabled={draft[side] === ''} aria-label={'Copy ' + labels[index].toLowerCase()}>Copy</button></div><textarea id={'tool-' + side} ref={side === 'left' ? leftRef : rightRef} value={draft[side]} onChange={event => edit(side, event.target.value)} aria-invalid={invalid} aria-describedby={'tool-help' + (invalid ? ' tool-error' : '')} spellCheck={false} autoCapitalize='off' autoCorrect='off' placeholder={tool === 'json' ? index === 0 ? 'Paste JSON here...' : 'Formatted JSON…' : index === 0 ? 'Type or paste plain text...' : 'Paste escaped text…'}/><div className='tool-pane-footer'><span>{draft[side].length.toLocaleString()} characters</span><span>Editable</span></div></div>;
     })}</div>
-    <div className='tool-status' aria-live='polite' aria-atomic='true'>{draft.error && <p className='tool-error' id='tool-error'>{draft.error}</p>}<p>{feedback || (!draft.error ? isEmpty ? 'Ready when you are.' : 'Both editors are in sync.' : 'The other editor is cleared until this input is valid.')}</p></div>
+    <div className='tool-status' aria-live='polite' aria-atomic='true'>{draft.error && <p className='tool-error' id='tool-error'>{draft.error}</p>}<p>{feedback || (!draft.error ? isEmpty ? '' : 'Both editors are in sync.' : 'The other editor is cleared until this input is valid.')}</p></div>
     <p className='tool-privacy'>Your text stays in this tab. Nothing is uploaded or saved.</p>
   </section>;
 }

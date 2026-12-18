@@ -185,7 +185,7 @@ export default function PromptForge() {
     <header className='utility-heading'>
       <span className='utility-eyebrow'>TOOLS</span>
       <h1 id='tools-title'>Prompt Forge</h1>
-      <p>One template. Endless variations. Build a prompt with reusable variables.</p>
+      <p>Build a prompt with reusable variables.</p>
     </header>
     <div className='tool-toolbar forge-toolbar'>
       <p className='forge-intro'>Use {'{{name}}'} in your template. Each variable has its own color.</p>

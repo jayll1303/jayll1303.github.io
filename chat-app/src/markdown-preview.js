@@ -1,3 +1,4 @@
+import { exceedsCanvasBudget } from './canvas-exporter.js';
 import { Marked } from 'marked';
 import { backgrounds } from './code-image-presets.js';
 import { MAX_MARKDOWN_LENGTH, MAX_MARKDOWN_LINES, markdownThemes } from './markdown-preview-presets.js';
@@ -61,7 +62,7 @@ export function markdownSurfaceStyle(options) {
 
 export function markdownImageIssue(width, height, scale) {
   if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0 || ![1, 2, 3].includes(scale)) return 'The preview is not ready yet.';
-  if (width * scale > 16384 || height * scale > 16384 || width * height * scale * scale > 24000000) {
+  if (exceedsCanvasBudget(width, height, scale)) {
     return 'This export is too large. Lower the scale, use a wider canvas or shorten the Markdown.';
   }
   return '';

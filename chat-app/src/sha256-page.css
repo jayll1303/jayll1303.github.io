@@ -20,7 +20,7 @@
 .sha256-page .sha256-copy:is(:hover, :active):not(:disabled) { background: var(--appearance-secondary); }
 .sha256-page #hash-short { display: block; width: 100%; min-width: 0; height: 52px; margin-top: 8px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--appearance-ink); font: 26px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .sha256-page #hash-short:placeholder-shown { font-size: 17px; }
-.sha256-status { min-height: 32px; padding-top: 8px; }
+.sha256-status { min-height: 0; padding-top: 8px; }
 .sha256-details { border-bottom: 1px solid var(--appearance-line); }
 .sha256-details summary { width: fit-content; min-height: 44px; padding: 12px 0; color: var(--appearance-muted); font-size: 13px; line-height: 20px; cursor: pointer; border-radius: 4px; }
 .sha256-details summary:hover { color: var(--appearance-ink); }
