@@ -3,6 +3,24 @@ import enBacPreview from './games-assets/en-bac-flight.png';
 import trapPreview from './games-assets/trap-o-matic.svg';
 import './games-page.css';
 
+const onlineGames = [
+  {
+    title: 'Pro Evolution Soccer 6', label: 'PES 6', theme: 'pitch',
+    description: 'Chọn đội bóng và đá giao hữu online trong bản PES 2006.',
+    href: 'https://pes6.optijuegos.net/',
+  },
+  {
+    title: 'Need for Speed: Most Wanted (2005)', label: 'NFS MW', theme: 'street',
+    description: 'Đua xe cùng bạn bè trên đường phố Rockport trong bản Most Wanted Online.',
+    href: 'https://web.nfsmwo.com/',
+  },
+  {
+    title: 'Pro Evolution Soccer 2014', label: 'PES 14', theme: 'stadium',
+    description: 'Vào phòng chờ online để tìm đối thủ trong bản PES 2014 dành cho PSP.',
+    href: 'https://pes14.gamingretro.online/',
+  },
+];
+
 export default function GamesPage() {
   const [trapOpen, setTrapOpen] = useState(false);
   const [playerStatus, setPlayerStatus] = useState('');
@@ -60,6 +78,22 @@ export default function GamesPage() {
             <p className='games-embed-credit'>Game: Ham in the Fridge / Cartoon Network, theo bản lưu Internet Archive. Game và nhân vật thuộc chủ sở hữu tương ứng.</p>
           </>}
         </section>
+      </div>
+    </section>
+    <section className='catalog-section games-section' aria-labelledby='games-online'>
+      <h2 id='games-online'>Online multiplayer <span aria-hidden='true'>›</span></h2>
+      <div className='catalog-grid games-grid'>
+        {onlineGames.map(({ title, label, theme, description, href }) => (
+          <a key={href} className='catalog-row games-row' href={href} target='_blank' rel='noopener noreferrer'>
+            <span className={`games-row-art games-badge games-${theme}`} aria-hidden='true'>{label}</span>
+            <span className='catalog-row-copy games-row-copy'>
+              <strong>{title}</strong>
+              <span>{description}</span>
+              <small>{new URL(href).hostname} · Mở trong tab mới</small>
+            </span>
+            <span className='catalog-row-arrow' aria-hidden='true'>↗</span>
+          </a>
+        ))}
       </div>
     </section>
   </div>;
