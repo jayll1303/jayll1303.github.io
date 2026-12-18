@@ -1,23 +1,32 @@
 import React, { useRef, useState } from 'react';
-import enBacPreview from './games-assets/en-bac-flight.png';
-import trapPreview from './games-assets/trap-o-matic.svg';
+import enBacPreview from './games-assets/en-bac.webp';
+import trapPreview from './games-assets/trap.webp';
+import pes6Preview from './games-assets/pes-6.webp';
+import racingPreview from './games-assets/most-wanted.webp';
+import pes14Preview from './games-assets/pes-2014.webp';
+import csPreview from './games-assets/cs-16.webp';
 import './games-page.css';
 
 const onlineGames = [
   {
-    title: 'Pro Evolution Soccer 6', label: 'PES 6', theme: 'pitch',
+    title: 'Pro Evolution Soccer 6', preview: pes6Preview,
     description: 'Chọn đội bóng và đá giao hữu online trong bản PES 2006.',
     href: 'https://pes6.optijuegos.net/',
   },
   {
-    title: 'Need for Speed: Most Wanted (2005)', label: 'NFS MW', theme: 'street',
+    title: 'Need for Speed: Most Wanted (2005)', preview: racingPreview,
     description: 'Đua xe cùng bạn bè trên đường phố Rockport trong bản Most Wanted Online.',
     href: 'https://web.nfsmwo.com/',
   },
   {
-    title: 'Pro Evolution Soccer 2014', label: 'PES 14', theme: 'stadium',
+    title: 'Pro Evolution Soccer 2014', preview: pes14Preview,
     description: 'Vào phòng chờ online để tìm đối thủ trong bản PES 2014 dành cho PSP.',
     href: 'https://pes14.gamingretro.online/',
+  },
+  {
+    title: 'Counter-Strike 1.6', preview: csPreview,
+    description: 'Tập bắn với bot, tạo phòng chơi cùng bạn bè hoặc tìm phòng online.',
+    href: 'https://cs.nayumi.dev/',
   },
 ];
 
@@ -83,9 +92,9 @@ export default function GamesPage() {
     <section className='catalog-section games-section' aria-labelledby='games-online'>
       <h2 id='games-online'>Online multiplayer <span aria-hidden='true'>›</span></h2>
       <div className='catalog-grid games-grid'>
-        {onlineGames.map(({ title, label, theme, description, href }) => (
+        {onlineGames.map(({ title, preview, description, href }) => (
           <a key={href} className='catalog-row games-row' href={href} target='_blank' rel='noopener noreferrer'>
-            <span className={`games-row-art games-badge games-${theme}`} aria-hidden='true'>{label}</span>
+            <span className='games-row-art' aria-hidden='true'><img src={preview} alt='' /></span>
             <span className='catalog-row-copy games-row-copy'>
               <strong>{title}</strong>
               <span>{description}</span>
