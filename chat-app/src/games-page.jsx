@@ -5,6 +5,8 @@ import pes6Preview from './games-assets/pes-6.webp';
 import racingPreview from './games-assets/most-wanted.webp';
 import pes14Preview from './games-assets/pes-2014.webp';
 import csPreview from './games-assets/cs-16.webp';
+import dosZonePreview from './games-assets/dos-zone.webp';
+import pokemonAutoChessPreview from './games-assets/pokemon-auto-chess.webp';
 import './games-page.css';
 
 const onlineGames = [
@@ -27,6 +29,11 @@ const onlineGames = [
     title: 'Counter-Strike 1.6', preview: csPreview,
     description: 'Tập bắn với bot, tạo phòng chơi cùng bạn bè hoặc tìm phòng online.',
     href: 'https://cs.nayumi.dev/',
+  },
+  {
+    title: 'Pokémon Auto Chess', preview: pokemonAutoChessPreview,
+    description: 'Auto-battler Pokémon fan-made: xếp đội hình, nâng cấp tướng và đấu trực tuyến với người chơi khác.',
+    href: 'https://pokemon-auto-chess.com/game',
   },
 ];
 
@@ -87,6 +94,17 @@ export default function GamesPage() {
             <p className='games-embed-credit'>Game: Ham in the Fridge / Cartoon Network, theo bản lưu Internet Archive. Game và nhân vật thuộc chủ sở hữu tương ứng.</p>
           </>}
         </section>
+        <a className='catalog-row games-row' href='https://dos.zone/' target='_blank' rel='noopener noreferrer'>
+          <span className='games-row-art' aria-hidden='true'>
+            <img src={dosZonePreview} alt='' />
+          </span>
+          <div className='catalog-row-copy games-row-copy'>
+            <strong>DOS Zone</strong>
+            <span>Thư viện game DOS cổ điển chơi trực tiếp trên trình duyệt: Doom, Wolfenstein 3D, Prince of Persia, Commander Keen và nhiều tựa khác.</span>
+            <small>dos.zone · Mở trong tab mới</small>
+          </div>
+          <span className='catalog-row-arrow' aria-hidden='true'>↗</span>
+        </a>
       </div>
     </section>
     <section className='catalog-section games-section' aria-labelledby='games-online'>

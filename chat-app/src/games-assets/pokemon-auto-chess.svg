@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="206" viewBox="0 0 312 206">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/>
+      <stop offset="1" stop-color="#2f1f44"/>
+    </linearGradient>
+    <linearGradient id="tileA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9e2ff"/>
+      <stop offset="1" stop-color="#bfb4e6"/>
+    </linearGradient>
+    <linearGradient id="tileB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4b3b86"/>
+      <stop offset="1" stop-color="#2a2058"/>
+    </linearGradient>
+  </defs>
+  <rect width="312" height="206" fill="url(#bg)"/>
+  <circle cx="52" cy="34" r="46" fill="#f6ce65" opacity=".14"/>
+  <circle cx="272" cy="168" r="58" fill="#7ef0d0" opacity=".12"/>
+  <path d="M20 118l272-78v118L20 176z" fill="#171230" stroke="#f6ce65" stroke-width="3"/>
+  <g stroke="#171230" stroke-width="1.5">
+    <path d="M20 118l68-19.5v68L20 176z" fill="url(#tileB)"/>
+    <path d="M88 98.5l68-19.5v68L88 166.5z" fill="url(#tileA)"/>
+    <path d="M156 79l68-19.5v68l-68 19.5z" fill="url(#tileB)"/>
+    <path d="M224 59.5l68-19.5v68l-68 19.5z" fill="url(#tileA)"/>
+    <path d="M20 118l68 20v28l-68-19.5z" fill="url(#tileA)"/>
+    <path d="M88 138l68 20v28l-68-19.5z" fill="url(#tileB)"/>
+    <path d="M156 158l68 20v28l-68-19.5z" fill="url(#tileA)"/>
+    <path d="M224 178l68 20v-8l-68-20z" fill="url(#tileB)"/>
+  </g>
+  <g>
+    <ellipse cx="64" cy="122" rx="14" ry="5" fill="#000" opacity=".25"/>
+    <path d="M52 118c0-12 5-20 12-20s12 8 12 20c0 5-5 8-12 8s-12-3-12-8z" fill="#7ef0d0"/>
+    <path d="M54 102l-5-12 12 7zM74 102l5-12-12 7z" fill="#7ef0d0"/>
+    <circle cx="59" cy="110" r="2.4" fill="#171230"/>
+    <circle cx="69" cy="110" r="2.4" fill="#171230"/>
+  </g>
+  <g>
+    <ellipse cx="126" cy="102" rx="13" ry="5" fill="#000" opacity=".25"/>
+    <path d="M114 98c0-11 5-18 12-18s12 7 12 18c0 5-5 8-12 8s-12-3-12-8z" fill="#f6ce65"/>
+    <path d="M118 84c-2-8 2-12 8-12s10 4 8 12z" fill="#f6ce65"/>
+    <circle cx="121" cy="91" r="2.2" fill="#171230"/>
+    <circle cx="131" cy="91" r="2.2" fill="#171230"/>
+  </g>
+  <g>
+    <ellipse cx="196" cy="82" rx="14" ry="5" fill="#000" opacity=".25"/>
+    <path d="M183 78c0-12 6-20 13-20s13 8 13 20c0 5-5 8-13 8s-13-3-13-8z" fill="#f06a8a"/>
+    <path d="M188 62l-4-10 10 6zM204 62l4-10-10 6z" fill="#f06a8a"/>
+    <circle cx="190" cy="70" r="2.4" fill="#fff"/>
+    <circle cx="202" cy="70" r="2.4" fill="#fff"/>
+  </g>
+  <g>
+    <ellipse cx="262" cy="66" rx="13" ry="5" fill="#000" opacity=".25"/>
+    <path d="M250 62c0-11 5-18 12-18s12 7 12 18c0 5-5 8-12 8s-12-3-12-8z" fill="#9ad0ff"/>
+    <path d="M262 44l4 7h-8z" fill="#9ad0ff"/>
+    <circle cx="257" cy="55" r="2.2" fill="#171230"/>
+    <circle cx="267" cy="55" r="2.2" fill="#171230"/>
+  </g>
+  <rect x="22" y="182" width="60" height="14" rx="5" fill="#171230" stroke="#f6ce65" stroke-width="2"/>
+  <circle cx="36" cy="189" r="4" fill="#7ef0d0"/>
+  <circle cx="50" cy="189" r="4" fill="#f6ce65"/>
+  <circle cx="64" cy="189" r="4" fill="#f06a8a"/>
+  <rect x="236" y="14" width="58" height="18" rx="9" fill="#171230" stroke="#f6ce65" stroke-width="2"/>
+  <circle cx="248" cy="23" r="5" fill="#f6ce65"/>
+  <path d="M258 23h26" stroke="#f6ce65" stroke-width="3" stroke-linecap="round"/>
+</svg>
