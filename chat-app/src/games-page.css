@@ -42,3 +42,192 @@
   .games-row-copy { gap: 2px; }
 }
 @media(prefers-reduced-motion:reduce) { .games-row-art img { transition: none; } }
+
+/* Built-in games: 2048 and Minesweeper */
+.games-play { padding: 0 7px 20px; color: var(--appearance-ink); }
+.games-play[hidden] { display: none; }
+.game-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.game-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.game-stats > div {
+  min-width: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 12px;
+  border: 1px solid var(--appearance-line);
+  border-radius: 10px;
+  background: var(--appearance-surface);
+  color: var(--appearance-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.game-stats strong { color: var(--appearance-ink); font-size: 18px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.game-button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--appearance-line);
+  border-radius: 10px;
+  background: var(--appearance-surface);
+  color: var(--appearance-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.game-button:hover { background: var(--appearance-hover); }
+.game-button.is-active { border-color: var(--appearance-accent); box-shadow: inset 0 0 0 1px var(--appearance-accent); }
+.game-button-primary { border-color: var(--appearance-accent); }
+.game-button:focus-visible, .mines-cell:focus-visible, .mines-levels button:focus-visible { outline: 2px solid var(--appearance-accent); outline-offset: 2px; }
+.game-help { margin: 12px 0 0; color: var(--appearance-muted); font-size: 12px; line-height: 1.65; }
+
+.game2048 { max-width: 460px; margin: 0 auto; }
+.game2048-board-wrap { display: flex; justify-content: center; }
+.game2048-board {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2.2vw, 10px);
+  padding: clamp(6px, 2.2vw, 10px);
+  border: 1px solid var(--appearance-line);
+  border-radius: 14px;
+  background: var(--appearance-surface);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.game2048-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--appearance-ink) 5%, transparent);
+  color: transparent;
+  font-size: clamp(20px, 7vw, 34px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.game2048-tile.has-value { background: var(--appearance-raised); color: var(--appearance-ink); }
+.game2048-tile[data-value="2"] { background: color-mix(in srgb, var(--appearance-ink) 10%, var(--appearance-surface)); }
+.game2048-tile[data-value="4"] { background: color-mix(in srgb, var(--appearance-ink) 16%, var(--appearance-surface)); }
+.game2048-tile[data-value="8"] { background: color-mix(in srgb, var(--appearance-ink) 23%, var(--appearance-surface)); }
+.game2048-tile[data-value="16"] { background: color-mix(in srgb, var(--appearance-ink) 30%, var(--appearance-surface)); }
+.game2048-tile[data-value="32"] { background: color-mix(in srgb, var(--appearance-ink) 38%, var(--appearance-surface)); }
+.game2048-tile[data-value="64"] { background: color-mix(in srgb, var(--appearance-ink) 46%, var(--appearance-surface)); }
+.game2048-tile[data-value="128"] { background: color-mix(in srgb, var(--appearance-ink) 54%, var(--appearance-surface)); font-size: clamp(17px, 5.6vw, 27px); }
+.game2048-tile[data-value="256"] { background: color-mix(in srgb, var(--appearance-ink) 62%, var(--appearance-surface)); color: var(--appearance-page); font-size: clamp(17px, 5.6vw, 27px); }
+.game2048-tile[data-value="512"] { background: color-mix(in srgb, var(--appearance-ink) 70%, var(--appearance-surface)); color: var(--appearance-page); font-size: clamp(17px, 5.6vw, 27px); }
+.game2048-tile[data-value="1024"] { background: color-mix(in srgb, var(--appearance-ink) 78%, var(--appearance-surface)); color: var(--appearance-page); font-size: clamp(13px, 4.4vw, 22px); }
+.game2048-tile[data-value="2048"] { background: color-mix(in srgb, var(--appearance-ink) 88%, var(--appearance-surface)); color: var(--appearance-page); box-shadow: 0 0 0 2px var(--appearance-accent); font-size: clamp(13px, 4.4vw, 22px); }
+.game2048-tile[data-value="4096"] { background: var(--appearance-ink); color: var(--appearance-page); box-shadow: 0 0 0 2px var(--appearance-accent); font-size: clamp(13px, 4.4vw, 22px); }
+.game2048-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--appearance-page) 86%, transparent);
+}
+.game2048-overlay strong { font-size: clamp(22px, 6vw, 30px); letter-spacing: -.02em; }
+.game2048-overlay p { margin: 0; color: var(--appearance-secondary); font-size: 13px; }
+.game-overlay-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.game2048-pad { display: grid; grid-template-columns: repeat(3, 48px); justify-content: center; gap: 8px; margin-top: 14px; }
+.game2048-pad .game-button { width: 48px; padding: 0; font-size: 18px; }
+.game2048-pad .game-button:first-child { grid-column: 2; }
+
+.minesweeper { max-width: 620px; margin: 0 auto; }
+.mines-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.mines-levels { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--appearance-line); border-radius: 12px; background: var(--appearance-surface); }
+.mines-levels button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--appearance-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mines-levels button small { margin-left: 2px; color: var(--appearance-muted); font-size: 11px; font-weight: 500; }
+.mines-levels button:hover { background: var(--appearance-hover); }
+.mines-levels button.is-active { background: var(--appearance-raised); color: var(--appearance-ink); box-shadow: 0 1px 2px var(--appearance-shadow); }
+.mines-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mines-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--appearance-line);
+  border-radius: 10px;
+  background: var(--appearance-surface);
+  color: var(--appearance-muted);
+  font-size: 12px;
+}
+.mines-stats strong { margin-left: 3px; color: var(--appearance-ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.mines-board-scroll { overflow-x: auto; padding: 2px 2px 6px; overscroll-behavior-x: contain; }
+.mines-board {
+  --gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(26px, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  max-width: calc(var(--cols) * 42px + (var(--cols) - 1) * var(--gap));
+  margin: 0 auto;
+  padding: 8px;
+  border: 1px solid var(--appearance-line);
+  border-radius: 12px;
+  background: var(--appearance-surface);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.mines-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--appearance-ink) 18%, var(--appearance-line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--appearance-ink) 12%, var(--appearance-surface));
+  color: var(--appearance-ink);
+  font: inherit;
+  font-size: clamp(12px, 3.6vw, 17px);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mines-cell:hover:not(.is-revealed) { background: color-mix(in srgb, var(--appearance-ink) 20%, var(--appearance-surface)); }
+.mines-cell.is-revealed { border-color: var(--appearance-line); background: var(--appearance-page); cursor: default; }
+.mines-cell.is-mine { border-color: var(--appearance-accent); background: color-mix(in srgb, var(--appearance-accent) 28%, var(--appearance-page)); color: var(--appearance-accent); }
+.mines-cell.is-flagged { color: var(--appearance-accent); }
+.mines-cell.is-wrong { color: var(--appearance-muted); }
+.mines-cell.near-1 { color: var(--appearance-accent); }
+.mines-cell.near-2 { color: var(--appearance-ink); }
+.mines-cell.near-3 { color: var(--appearance-secondary); }
+.mines-cell.near-4, .mines-cell.near-5, .mines-cell.near-6, .mines-cell.near-7, .mines-cell.near-8 { color: var(--appearance-muted); }
+.mines-status { margin: 12px 0 0; color: var(--appearance-secondary); font-size: 13px; line-height: 1.55; }
+
+@media (max-width: 560px) {
+  .games-play { padding-left: 4px; padding-right: 4px; }
+  .game2048-pad .game-button { min-height: 44px; }
+  .mines-actions { width: 100%; }
+  .mines-actions .game-button { flex: 1; padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-button, .mines-cell, .mines-levels button { transition: none; }
+}

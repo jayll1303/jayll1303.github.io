@@ -7,6 +7,10 @@ import pes14Preview from './games-assets/pes-2014.webp';
 import csPreview from './games-assets/cs-16.webp';
 import dosZonePreview from './games-assets/dos-zone.webp';
 import pokemonAutoChessPreview from './games-assets/pokemon-auto-chess.webp';
+import game2048Preview from './games-assets/2048.webp';
+import minesweeperPreview from './games-assets/minesweeper.webp';
+import Game2048 from './game-2048.jsx';
+import Minesweeper from './minesweeper.jsx';
 import './games-page.css';
 
 const onlineGames = [
@@ -38,7 +42,10 @@ const onlineGames = [
 ];
 
 export default function GamesPage() {
-  const [trapOpen, setTrapOpen] = useState(false);
+  const [panel, setPanel] = useState(null);
+  const trapOpen = panel === 'trap';
+  const game2048Open = panel === '2048';
+  const minesOpen = panel === 'mines';
   const [playerStatus, setPlayerStatus] = useState('');
   const trapPlayer = useRef(null);
   async function openFullscreen() {
@@ -57,6 +64,34 @@ export default function GamesPage() {
     <section className='catalog-section games-section' aria-labelledby='games-available'>
       <h2 id='games-available'>Available games <span aria-hidden='true'>›</span></h2>
       <div className='catalog-grid games-grid'>
+        <button className='catalog-row games-row games-launch' type='button' aria-expanded={game2048Open} aria-controls='game-2048-panel' onClick={() => setPanel(open => open === '2048' ? null : '2048')}>
+          <span className='games-row-art' aria-hidden='true'>
+            <img src={game2048Preview} alt='' />
+          </span>
+          <span className='catalog-row-copy games-row-copy'>
+            <strong>2048</strong>
+            <span>Trượt các ô cùng số để gộp lại. Mục tiêu: tạo ô 2048.</span>
+            <small>Game tự làm · Phím mũi tên, W/A/S/D hoặc vuốt</small>
+          </span>
+          <span className='catalog-row-arrow' aria-hidden='true'>{game2048Open ? '−' : '▷'}</span>
+        </button>
+        <section id='game-2048-panel' className='games-embed games-play' aria-label='Chơi 2048' hidden={!game2048Open}>
+          {game2048Open && <Game2048 />}
+        </section>
+        <button className='catalog-row games-row games-launch' type='button' aria-expanded={minesOpen} aria-controls='mines-panel' onClick={() => setPanel(open => open === 'mines' ? null : 'mines')}>
+          <span className='games-row-art' aria-hidden='true'>
+            <img src={minesweeperPreview} alt='' />
+          </span>
+          <span className='catalog-row-copy games-row-copy'>
+            <strong>Minesweeper</strong>
+            <span>Dò mìn trên lưới, đặt cờ và mở hết các ô an toàn.</span>
+            <small>Game tự làm · 3 độ khó · Chuột hoặc cảm ứng</small>
+          </span>
+          <span className='catalog-row-arrow' aria-hidden='true'>{minesOpen ? '−' : '▷'}</span>
+        </button>
+        <section id='mines-panel' className='games-embed games-play' aria-label='Chơi Minesweeper' hidden={!minesOpen}>
+          {minesOpen && <Minesweeper />}
+        </section>
         <a className='catalog-row games-row' href='/games/ace7/'>
           <span className='games-row-art' aria-hidden='true'>
             <img src={enBacPreview} alt='' />
@@ -68,7 +103,7 @@ export default function GamesPage() {
           </div>
           <span className='catalog-row-arrow' aria-hidden='true'>↗</span>
         </a>
-        <button className='catalog-row games-row games-launch' type='button' aria-expanded={trapOpen} aria-controls='trap-player-section' onClick={() => setTrapOpen(open => !open)}>
+        <button className='catalog-row games-row games-launch' type='button' aria-expanded={trapOpen} aria-controls='trap-player-section' onClick={() => setPanel(open => open === 'trap' ? null : 'trap')}>
           <span className='games-row-art' aria-hidden='true'>
             <img src={trapPreview} alt='' />
           </span>
