@@ -1,0 +1,60 @@
+name: Pages compatibility
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: .
+          destination: ./_site
+
+      - name: Check site before packaging
+        shell: bash
+        run: |
+          # The Pages archiver follows links. Reject them before upload.
+          find _site \( -type l -o -iname '*.pem' -o -iname '*.key' -o -iname '*.p12' \
+            -o -iname '*.pfx' -o -iname '.env*' -o -iname 'credentials.json' \
+            -o -name 'id_rsa' -o -name 'id_ed25519' \) -print -quit > "$RUNNER_TEMP/unsafe-path"
+          if [[ -s "$RUNNER_TEMP/unsafe-path" ]]; then
+            echo "Unexpected link or sensitive file in site output" >&2
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ./_site
+          name: github-pages
+          retention-days: 1
+          include-hidden-files: false
+
+      - name: Verify packaged routes and archive entries
+        shell: python
+        run: |
+          import os
+          import tarfile
+          from pathlib import Path
+
+          with tarfile.open(Path(os.environ["RUNNER_TEMP"]) / "artifact.tar") as archive:
+              for entry in archive:
+                  path = Path(entry.name)
+                  if path.is_absolute() or any(part.startswith(".") for part in path.parts):
+                      raise SystemExit("Unexpected hidden or unsafe archive path")
+                  if not (entry.isfile() or entry.isdir()):
+                      raise SystemExit("Unexpected archive entry type")
+              for route in ("", "chat", "prompts", "resume", "games/ace7"):
+                  page = archive.getmember("./" + (Path(route) / "index.html").as_posix())
+                  if not page.isfile() or not page.size:
+                      raise SystemExit(f"Empty or invalid page: {page.name}")
