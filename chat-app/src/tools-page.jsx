@@ -10,6 +10,7 @@ import { codeExample, defaultImageOptions } from './code-image-presets';
 import { defaultMarkdownOptions } from './markdown-preview-presets';
 
 const CodeImagePage = React.lazy(() => import('./code-image-page.jsx'));
+const ImageTextPage = React.lazy(() => import('./image-text-page.jsx'));
 const MarkdownPreviewPage = React.lazy(() => import('./markdown-preview-page.jsx'));
 
 const emptyDraft = () => ({ left: '', right: '', side: 'left', error: '' });
@@ -41,6 +42,7 @@ function reformatJson(draft, indent) {
 export default function ToolsPage({ tool, onOpen }) {
   const [drafts, setDrafts] = useState(() => ({ json: emptyDraft(), string: emptyDraft(), timestamp: '', diff: { left: '', right: '' }, sha256: '', 'code-image': { code: codeExample, options: { ...defaultImageOptions } }, 'markdown-preview': { markdown: '', options: { ...defaultMarkdownOptions } } }));
   const [indent, setIndent] = useState(2);
+  const [imageTextDraft, setImageTextDraft] = useState({ source: null, layers: [], selectedId: null });
   const [mode, setMode] = useState('json');
   const [feedback, setFeedback] = useState('');
   const [timestampUnit, setTimestampUnit] = useState('auto');
@@ -135,6 +137,7 @@ export default function ToolsPage({ tool, onOpen }) {
   if (tool === 'diff') return <DiffPage draft={drafts.diff} onChange={(side, value) => { invalidateFeedback(); setDrafts(previous => ({ ...previous, diff: { ...previous.diff, [side]: value } })); }} onCopy={copyText} copyStatus={feedback} onClear={() => updateDraft({ left: '', right: '' })}/>;
   if (tool === 'sha256') return <Sha256Page value={drafts.sha256} onChange={updateDraft} onCopy={copyText} copyStatus={feedback}/>;
   if (tool === 'prompt-forge') return <PromptForge/>;
+  if (tool === 'image-text') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Image Text Editor…</div>}><ImageTextPage draft={imageTextDraft} onChange={setImageTextDraft}/></React.Suspense>;
   if (tool === 'code-image') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Code to Image…</div>}><CodeImagePage draft={drafts['code-image']} onChange={updateDraft}/></React.Suspense>;
   if (tool === 'markdown-preview') return <React.Suspense fallback={<div className='tools-page' role='status'>Loading Markdown Preview…</div>}><MarkdownPreviewPage draft={drafts['markdown-preview']} onChange={updateDraft}/></React.Suspense>;
   return <section className='tools-page converter-page' aria-labelledby='tools-title'>
