@@ -67,6 +67,11 @@ export default function ImageTextPage({ draft, onChange }) {
     }
   }
 
+  function exportCurrentImage(action) {
+    setError('');
+    return exportImage(action);
+  }
+
   function selectLayer(id) {
     onChange(previous => ({ ...previous, selectedId: id }));
   }
@@ -163,8 +168,8 @@ export default function ImageTextPage({ draft, onChange }) {
         </div>
         <p className='image-text-help' id='image-text-help'>Click or tap to place text. Drag a layer to move it.</p>
         <div className='image-text-bar image-text-actions'>
-          <button type='button' className='image-text-primary' disabled={exportDisabled} onClick={() => exportImage('copy')}><ExportIcon kind={copied ? 'check' : 'copy'}/>{copied ? 'Copied' : 'Copy image'}</button>
-          <button type='button' disabled={exportDisabled} onClick={() => exportImage('download')}><ExportIcon/>Download PNG</button>
+          <button type='button' className='image-text-primary' disabled={exportDisabled} onClick={() => exportCurrentImage('copy')}><ExportIcon kind={copied ? 'check' : 'copy'}/>{copied ? 'Copied' : 'Copy image'}</button>
+          <button type='button' disabled={exportDisabled} onClick={() => exportCurrentImage('download')}><ExportIcon/>Download PNG</button>
         </div>
       </section>
 
