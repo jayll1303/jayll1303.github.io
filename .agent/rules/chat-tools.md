@@ -4,6 +4,15 @@ trigger: model_decision
 
 # React Tools rules
 
+## Image Text Editor
+
+- Register `#tools/image-text` in `tools-data.js`; load the page lazily and keep the draft in memory across sibling Tools routes.
+- Store layer anchors and text sizes in source pixels. Scale the preview with CSS and export the same canvas through the shared PNG exporter. Keep selection markers outside the canvas, and map captured pointer movement back to source pixels. Provide native layer selection, editing and position controls alongside mouse/touch placement.
+- Use local file object URLs or direct HTTP(S) image URLs. If the remote image only loads without CORS, explain the local-upload fallback and prevent export. Preserve existing work on failed imports, ignore superseded requests and keep PNG download available on clipboard denial.
+- Verify both entry pages, scaled mouse and touch positioning, Vietnamese text, PNG pixels and dimensions, and actual clipboard where supported. Build the checked-in static assets.
+
+## General conventions
+
 - The React portfolio at / and /chat/ owns the Tools sidebar. Register tools in chat-app/src/tools-data.js to inherit sidebar entries, search, title and hash navigation.
 - Prompt Forge uses #tools/prompt-forge and is rendered by prompt-forge.jsx through ToolsPage. Preserve existing converter drafts across tool changes.
 - Match existing appearance tokens in both light and dark modes. Use scoped CSS, native form labels, visible focus and the existing catalog scroll container. Stack columns at smaller widths and keep touch controls at least 44px tall on phones.
